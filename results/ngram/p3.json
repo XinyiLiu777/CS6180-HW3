@@ -1,0 +1,103 @@
+{
+  "temperature": 0.0,
+  "max_tokens": 512,
+  "warmup_discarded": {
+    "task_id": "HumanEval/0",
+    "sample_index": 0,
+    "completion": "\nfrom typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n    min_diff = float('inf')\n    for i in range(len(numbers)):\n        for j in range(i + 1, len(numbers)):\n            diff = abs(numbers[i] - numbers[j])\n            if diff < min_diff:\n                return True\n        min_diff = min(min_diff, abs(numbers[i] - numbers[i - 1]))\n    return False\n\n\n# Test cases\nprint(has_close_elements([1.0, 2.0, 3.0], 0.5))  # False\nprint(has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3))  # True\n",
+    "raw_response": "from typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n    min_diff = float('inf')\n    for i in range(len(numbers)):\n        for j in range(i + 1, len(numbers)):\n            diff = abs(numbers[i] - numbers[j])\n            if diff < min_diff:\n                return True\n        min_diff = min(min_diff, abs(numbers[i] - numbers[i - 1]))\n    return False\n\n\n# Test cases\nprint(has_close_elements([1.0, 2.0, 3.0], 0.5))  # False\nprint(has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3))  # True",
+    "extraction": "plain_or_unclosed",
+    "finish_reason": "stop",
+    "usage": {
+      "prompt_tokens": 155,
+      "total_tokens": 422,
+      "completion_tokens": 267,
+      "prompt_tokens_details": null
+    },
+    "elapsed_s": 117.40780143198208,
+    "otps": 2.274124860047577
+  },
+  "repeats": [
+    {
+      "task_id": "HumanEval/0",
+      "sample_index": 0,
+      "completion": "\nfrom typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n    min_diff = float('inf')\n    for i in range(len(numbers)):\n        for j in range(i + 1, len(numbers)):\n            if abs(numbers[j] - numbers[i]) < min_diff and abs(numbers[j] - numbers[i]) <= threshold:\n                return True\n        min_diff = min(min_diff, abs(numbers[i] - numbers[i - 1]))\n    return False\n\n\n# Test cases\nprint(has_close_elements([1.0, 2.0, 3.0], 0.5))  # False\nprint(has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3))  # True\n",
+      "raw_response": "from typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n    min_diff = float('inf')\n    for i in range(len(numbers)):\n        for j in range(i + 1, len(numbers)):\n            if abs(numbers[j] - numbers[i]) < min_diff and abs(numbers[j] - numbers[i]) <= threshold:\n                return True\n        min_diff = min(min_diff, abs(numbers[i] - numbers[i - 1]))\n    return False\n\n\n# Test cases\nprint(has_close_elements([1.0, 2.0, 3.0], 0.5))  # False\nprint(has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3))  # True",
+      "extraction": "plain_or_unclosed",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 155,
+        "total_tokens": 429,
+        "completion_tokens": 274,
+        "prompt_tokens_details": null
+      },
+      "elapsed_s": 8.642424460005714,
+      "otps": 31.70406652299728
+    },
+    {
+      "task_id": "HumanEval/0",
+      "sample_index": 0,
+      "completion": "\nfrom typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n    min_diff = float('inf')\n    for i in range(len(numbers)):\n        for j in range(i + 1, len(numbers)):\n            if abs(numbers[j] - numbers[i]) < min_diff and abs(numbers[j] - numbers[i]) <= threshold:\n                return True\n        min_diff = min(min_diff, abs(numbers[i] - numbers[i - 1]))\n    return False\n\n\n# Test cases\nprint(has_close_elements([1.0, 2.0, 3.0], 0.5))  # False\nprint(has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3))  # True\n",
+      "raw_response": "from typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n    min_diff = float('inf')\n    for i in range(len(numbers)):\n        for j in range(i + 1, len(numbers)):\n            if abs(numbers[j] - numbers[i]) < min_diff and abs(numbers[j] - numbers[i]) <= threshold:\n                return True\n        min_diff = min(min_diff, abs(numbers[i] - numbers[i - 1]))\n    return False\n\n\n# Test cases\nprint(has_close_elements([1.0, 2.0, 3.0], 0.5))  # False\nprint(has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3))  # True",
+      "extraction": "plain_or_unclosed",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 155,
+        "total_tokens": 429,
+        "completion_tokens": 274,
+        "prompt_tokens_details": null
+      },
+      "elapsed_s": 8.749459083017427,
+      "otps": 31.316221654414043
+    },
+    {
+      "task_id": "HumanEval/0",
+      "sample_index": 0,
+      "completion": "\nfrom typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n    min_diff = float('inf')\n    for i in range(len(numbers)):\n        for j in range(i + 1, len(numbers)):\n            if abs(numbers[j] - numbers[i]) < min_diff and abs(numbers[j] - numbers[i]) <= threshold:\n                return True\n        min_diff = min(min_diff, abs(numbers[i] - numbers[i - 1]))\n    return False\n\n\n# Test cases\nprint(has_close_elements([1.0, 2.0, 3.0], 0.5))  # False\nprint(has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3))  # True\n",
+      "raw_response": "from typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n    min_diff = float('inf')\n    for i in range(len(numbers)):\n        for j in range(i + 1, len(numbers)):\n            if abs(numbers[j] - numbers[i]) < min_diff and abs(numbers[j] - numbers[i]) <= threshold:\n                return True\n        min_diff = min(min_diff, abs(numbers[i] - numbers[i - 1]))\n    return False\n\n\n# Test cases\nprint(has_close_elements([1.0, 2.0, 3.0], 0.5))  # False\nprint(has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3))  # True",
+      "extraction": "plain_or_unclosed",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 155,
+        "total_tokens": 429,
+        "completion_tokens": 274,
+        "prompt_tokens_details": null
+      },
+      "elapsed_s": 8.57956295000622,
+      "otps": 31.936358716244555
+    },
+    {
+      "task_id": "HumanEval/0",
+      "sample_index": 0,
+      "completion": "\nfrom typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n    min_diff = float('inf')\n    for i in range(len(numbers)):\n        for j in range(i + 1, len(numbers)):\n            if abs(numbers[j] - numbers[i]) < min_diff and abs(numbers[j] - numbers[i]) <= threshold:\n                return True\n        min_diff = min(min_diff, abs(numbers[i] - numbers[i - 1]))\n    return False\n\n\n# Test cases\nprint(has_close_elements([1.0, 2.0, 3.0], 0.5))  # False\nprint(has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3))  # True\n",
+      "raw_response": "from typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n    min_diff = float('inf')\n    for i in range(len(numbers)):\n        for j in range(i + 1, len(numbers)):\n            if abs(numbers[j] - numbers[i]) < min_diff and abs(numbers[j] - numbers[i]) <= threshold:\n                return True\n        min_diff = min(min_diff, abs(numbers[i] - numbers[i - 1]))\n    return False\n\n\n# Test cases\nprint(has_close_elements([1.0, 2.0, 3.0], 0.5))  # False\nprint(has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3))  # True",
+      "extraction": "plain_or_unclosed",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 155,
+        "total_tokens": 429,
+        "completion_tokens": 274,
+        "prompt_tokens_details": null
+      },
+      "elapsed_s": 8.59977335500298,
+      "otps": 31.86130479131738
+    },
+    {
+      "task_id": "HumanEval/0",
+      "sample_index": 0,
+      "completion": "\nfrom typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n    min_diff = float('inf')\n    for i in range(len(numbers)):\n        for j in range(i + 1, len(numbers)):\n            if abs(numbers[j] - numbers[i]) < min_diff and abs(numbers[j] - numbers[i]) <= threshold:\n                return True\n        min_diff = min(min_diff, abs(numbers[i] - numbers[i - 1]))\n    return False\n\n\n# Test cases\nprint(has_close_elements([1.0, 2.0, 3.0], 0.5))  # False\nprint(has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3))  # True\n",
+      "raw_response": "from typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n    min_diff = float('inf')\n    for i in range(len(numbers)):\n        for j in range(i + 1, len(numbers)):\n            if abs(numbers[j] - numbers[i]) < min_diff and abs(numbers[j] - numbers[i]) <= threshold:\n                return True\n        min_diff = min(min_diff, abs(numbers[i] - numbers[i - 1]))\n    return False\n\n\n# Test cases\nprint(has_close_elements([1.0, 2.0, 3.0], 0.5))  # False\nprint(has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3))  # True",
+      "extraction": "plain_or_unclosed",
+      "finish_reason": "stop",
+      "usage": {
+        "prompt_tokens": 155,
+        "total_tokens": 429,
+        "completion_tokens": 274,
+        "prompt_tokens_details": null
+      },
+      "elapsed_s": 8.645134898019023,
+      "otps": 31.694126607878072
+    }
+  ],
+  "median_otps": 31.70406652299728
+}

@@ -1,0 +1,1344 @@
+{
+  "temperature": 0.0,
+  "max_tokens": 512,
+  "task_ids": [
+    "HumanEval/0",
+    "HumanEval/1",
+    "HumanEval/2",
+    "HumanEval/3",
+    "HumanEval/4",
+    "HumanEval/5",
+    "HumanEval/6",
+    "HumanEval/7",
+    "HumanEval/8",
+    "HumanEval/9",
+    "HumanEval/10",
+    "HumanEval/11",
+    "HumanEval/12",
+    "HumanEval/13",
+    "HumanEval/14",
+    "HumanEval/15"
+  ],
+  "results": [
+    {
+      "concurrency": 1,
+      "total_tokens": 2829,
+      "wall_s": 174.37787240900798,
+      "aggregate_otps": 16.22338867264365,
+      "requests": [
+        {
+          "task_id": "HumanEval/0",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n    min_diff = float('inf')\n    for i in range(len(numbers)):\n        for j in range(i + 1, len(numbers)):\n            if abs(numbers[j] - numbers[i]) < min_diff and abs(numbers[j] - numbers[i]) <= threshold:\n                return True\n        min_diff = min(min_diff, abs(numbers[i] - numbers[i - 1]))\n    return False\n\n\n# Test cases\nprint(has_close_elements([1.0, 2.0, 3.0], 0.5))  # False\nprint(has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3))  # True\n",
+          "raw_response": "from typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n    min_diff = float('inf')\n    for i in range(len(numbers)):\n        for j in range(i + 1, len(numbers)):\n            if abs(numbers[j] - numbers[i]) < min_diff and abs(numbers[j] - numbers[i]) <= threshold:\n                return True\n        min_diff = min(min_diff, abs(numbers[i] - numbers[i - 1]))\n    return False\n\n\n# Test cases\nprint(has_close_elements([1.0, 2.0, 3.0], 0.5))  # False\nprint(has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3))  # True",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 155,
+            "total_tokens": 429,
+            "completion_tokens": 274,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 8.619414496992249,
+          "otps": 31.78870213233306
+        },
+        {
+          "task_id": "HumanEval/1",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    stack = []\n    result = []\n    group = ''\n    for char in paren_string:\n        if char == ' ':\n            if group:\n                stack.append(group)\n                group = ''\n        else:\n            group += char\n            if char == '(':\n                if stack:\n                    result.append(stack.pop())\n                group = ''\n            elif char == ')':\n                if not stack:\n                    return []\n                else:\n                    group = ''\n    return result + [group]\n\n# Test cases\nprint(separate_paren_groups('( ) (( )) (( )( ))'))  # ['()', '(())', '(()())']\nprint(separate_paren_groups('( ) (( )) (( )( )) ( ( ) '))  # ['()', '(())', '(()())', '()']\nprint(separate_paren_groups('( ) (( )) (( )( )) (( )'))  # ['()', '(())', '(()())']\n",
+          "raw_response": "from typing import List\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    stack = []\n    result = []\n    group = ''\n    for char in paren_string:\n        if char == ' ':\n            if group:\n                stack.append(group)\n                group = ''\n        else:\n            group += char\n            if char == '(':\n                if stack:\n                    result.append(stack.pop())\n                group = ''\n            elif char == ')':\n                if not stack:\n                    return []\n                else:\n                    group = ''\n    return result + [group]\n\n# Test cases\nprint(separate_paren_groups('( ) (( )) (( )( ))'))  # ['()', '(())', '(()())']\nprint(separate_paren_groups('( ) (( )) (( )( )) ( ( ) '))  # ['()', '(())', '(()())', '()']\nprint(separate_paren_groups('( ) (( )) (( )( )) (( )'))  # ['()', '(())', '(()())']",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 146,
+            "total_tokens": 349,
+            "completion_tokens": 203,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 13.98563857699628,
+          "otps": 14.514889604962082
+        },
+        {
+          "task_id": "HumanEval/2",
+          "sample_index": 0,
+          "completion": "\ndef truncate_number(number: float) -> float:\n    \"\"\" Given a positive floating point number, it can be decomposed into\n    and integer part (largest integer smaller than given number) and decimals\n    (leftover part always smaller than 1).\n\n    Return the decimal part of the number.\n    >>> truncate_number(3.5)\n    0.5\n    \"\"\"\n    integer_part = int(number)\n    decimal_part = number - integer_part\n    return decimal_part\n",
+          "raw_response": "def truncate_number(number: float) -> float:\n    \"\"\" Given a positive floating point number, it can be decomposed into\n    and integer part (largest integer smaller than given number) and decimals\n    (leftover part always smaller than 1).\n\n    Return the decimal part of the number.\n    >>> truncate_number(3.5)\n    0.5\n    \"\"\"\n    integer_part = int(number)\n    decimal_part = number - integer_part\n    return decimal_part",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 116,
+            "total_tokens": 216,
+            "completion_tokens": 100,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 6.091035358025692,
+          "otps": 16.4175701046026
+        },
+        {
+          "task_id": "HumanEval/3",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\n\ndef below_zero(operations: List[int]) -> bool:\n    balance = 0\n    for op in operations:\n        balance += op\n        if balance < 0:\n            return True\n    return False\n\n\nprint(below_zero([1, 2, 3]))  # False\nprint(below_zero([1, 2, -4, 5]))  # True\nprint(below_zero([1, 2, -4, 0, 1]))  # False\nprint(below_zero([1, 2, -4, 0, 1, 2]))  # True\nprint(below_zero([1, 2, -4, 0, 1, 2, -3]))  # False\nprint(below_zero([1, 2, -4, 0, 1, 2, -3, 4]))  # False\nprint(below_zero([]))  # False\n",
+          "raw_response": "from typing import List\n\n\ndef below_zero(operations: List[int]) -> bool:\n    balance = 0\n    for op in operations:\n        balance += op\n        if balance < 0:\n            return True\n    return False\n\n\nprint(below_zero([1, 2, 3]))  # False\nprint(below_zero([1, 2, -4, 5]))  # True\nprint(below_zero([1, 2, -4, 0, 1]))  # False\nprint(below_zero([1, 2, -4, 0, 1, 2]))  # True\nprint(below_zero([1, 2, -4, 0, 1, 2, -3]))  # False\nprint(below_zero([1, 2, -4, 0, 1, 2, -3, 4]))  # False\nprint(below_zero([]))  # False",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 150,
+            "total_tokens": 356,
+            "completion_tokens": 206,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 10.085661807010183,
+          "otps": 20.425035455463792
+        },
+        {
+          "task_id": "HumanEval/4",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    \"\"\" For a given list of input numbers, calculate Mean Absolute Deviation\n    around the mean of this dataset.\n    Mean Absolute Deviation is the average absolute difference between each\n    element and a centerpoint (mean in this case):\n    MAD = average | x - x_mean |\n    >>> mean_absolute_deviation([1.0, 2.0, 3.0, 4.0])\n    1.0\n    \"\"\"\n    if not numbers:\n        return 0.0\n    mean = sum(numbers) / len(numbers)\n    deviations = [abs(x - mean) for x in numbers]\n    return sum(deviations) / len(deviations)\n\n# Test the function\nprint(mean_absolute_deviation([1.0, 2.0, 3.0, 4.0]))  # Output: 1.0\n",
+          "raw_response": "from typing import List\n\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    \"\"\" For a given list of input numbers, calculate Mean Absolute Deviation\n    around the mean of this dataset.\n    Mean Absolute Deviation is the average absolute difference between each\n    element and a centerpoint (mean in this case):\n    MAD = average | x - x_mean |\n    >>> mean_absolute_deviation([1.0, 2.0, 3.0, 4.0])\n    1.0\n    \"\"\"\n    if not numbers:\n        return 0.0\n    mean = sum(numbers) / len(numbers)\n    deviations = [abs(x - mean) for x in numbers]\n    return sum(deviations) / len(deviations)\n\n# Test the function\nprint(mean_absolute_deviation([1.0, 2.0, 3.0, 4.0]))  # Output: 1.0",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 148,
+            "total_tokens": 345,
+            "completion_tokens": 197,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 8.954067629005294,
+          "otps": 22.00117400965897
+        },
+        {
+          "task_id": "HumanEval/5",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Insert a number 'delimeter' between every two consecutive elements of input list `numbers'\n    >>> intersperse([], 4)\n    []\n    >>> intersperse([1, 2, 3], 4)\n    [1, 4, 2, 4, 3]\n    \"\"\"\n    result = []\n    for i, num in enumerate(numbers):\n        result.append(num)\n        if i < len(numbers) - 1:\n            result.append(delimeter)\n    return result\n\nprint(intersperse([], 4))  # []\nprint(intersperse([1, 2, 3], 4))  # [1, 4, 2, 4, 3]\n",
+          "raw_response": "from typing import List\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Insert a number 'delimeter' between every two consecutive elements of input list `numbers'\n    >>> intersperse([], 4)\n    []\n    >>> intersperse([1, 2, 3], 4)\n    [1, 4, 2, 4, 3]\n    \"\"\"\n    result = []\n    for i, num in enumerate(numbers):\n        result.append(num)\n        if i < len(numbers) - 1:\n            result.append(delimeter)\n    return result\n\nprint(intersperse([], 4))  # []\nprint(intersperse([1, 2, 3], 4))  # [1, 4, 2, 4, 3]",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 123,
+            "total_tokens": 293,
+            "completion_tokens": 170,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 7.8970729610009585,
+          "otps": 21.52696332420011
+        },
+        {
+          "task_id": "HumanEval/6",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    paren_string = paren_string.replace(' ', '')  # Remove spaces\n    stack = []\n    result = []\n    for char in paren_string:\n        if char == '(':\n            stack.append(char)\n        elif char == ')':\n            if stack and stack[-1] == '(':\n                result.append(len(stack))\n                stack.pop()\n            else:\n                stack.append(char)\n    return result\n\n# Test the function\nprint(parse_nested_parens('(()()) ((())) () ((())()())'))  # Output: [2, 3, 1, 3]\n",
+          "raw_response": "from typing import List\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    paren_string = paren_string.replace(' ', '')  # Remove spaces\n    stack = []\n    result = []\n    for char in paren_string:\n        if char == '(':\n            stack.append(char)\n        elif char == ')':\n            if stack and stack[-1] == '(':\n                result.append(len(stack))\n                stack.pop()\n            else:\n                stack.append(char)\n    return result\n\n# Test the function\nprint(parse_nested_parens('(()()) ((())) () ((())()())'))  # Output: [2, 3, 1, 3]",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 143,
+            "total_tokens": 282,
+            "completion_tokens": 139,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 7.927608403988415,
+          "otps": 17.533661214909213
+        },
+        {
+          "task_id": "HumanEval/7",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that contain given substring\n    >>> filter_by_substring([], 'a')\n    []\n    >>> filter_by_substring(['abc', 'bacd', 'cde', 'array'], 'a')\n    ['abc', 'bacd', 'array']\n    \"\"\"\n    return [string for string in strings if substring in string]\n",
+          "raw_response": "from typing import List\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that contain given substring\n    >>> filter_by_substring([], 'a')\n    []\n    >>> filter_by_substring(['abc', 'bacd', 'cde', 'array'], 'a')\n    ['abc', 'bacd', 'array']\n    \"\"\"\n    return [string for string in strings if substring in string]",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 124,
+            "total_tokens": 225,
+            "completion_tokens": 101,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 5.746120082010748,
+          "otps": 17.577077847049956
+        },
+        {
+          "task_id": "HumanEval/8",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List, Tuple\n\n\ndef sum_product(numbers: List[int]) -> Tuple[int, int]:\n    \"\"\" For a given list of integers, return a tuple consisting of a sum and a product of all the integers in a list.\n    Empty sum should be equal to 0 and empty product should be equal to 1.\n    >>> sum_product([])\n    (0, 1)\n    >>> sum_product([1, 2, 3, 4])\n    (10, 24)\n    \"\"\"\n    if not numbers:\n        return (0, 1)\n    else:\n        return (sum(numbers), 1) if numbers[0] != 0 else (sum(numbers[1:]), numbers[0] * numbers[1])\n\n# Test cases\nprint(sum_product([]))  # Expected output: (0, 1)\nprint(sum_product([1, 2, 3, 4]))  # Expected output: (10, 24)\n",
+          "raw_response": "from typing import List, Tuple\n\n\ndef sum_product(numbers: List[int]) -> Tuple[int, int]:\n    \"\"\" For a given list of integers, return a tuple consisting of a sum and a product of all the integers in a list.\n    Empty sum should be equal to 0 and empty product should be equal to 1.\n    >>> sum_product([])\n    (0, 1)\n    >>> sum_product([1, 2, 3, 4])\n    (10, 24)\n    \"\"\"\n    if not numbers:\n        return (0, 1)\n    else:\n        return (sum(numbers), 1) if numbers[0] != 0 else (sum(numbers[1:]), numbers[0] * numbers[1])\n\n# Test cases\nprint(sum_product([]))  # Expected output: (0, 1)\nprint(sum_product([1, 2, 3, 4]))  # Expected output: (10, 24)",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 143,
+            "total_tokens": 348,
+            "completion_tokens": 205,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 9.149219019018346,
+          "otps": 22.40628403078662
+        },
+        {
+          "task_id": "HumanEval/9",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List, Tuple\n\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    \"\"\" From a given list of integers, generate a list of rolling maximum element found until given moment\n    in the sequence.\n    >>> rolling_max([1, 2, 3, 2, 3, 4, 2])\n    [1, 2, 3, 3, 3, 4, 4]\n    \"\"\"\n    result = [numbers[0]]\n    max_so_far = numbers[0]\n    for i in range(1, len(numbers)):\n        if numbers[i] > max_so_far:\n            max_so_far = numbers[i]\n        result.append(max_so_far)\n    return result\n\nprint(rolling_max([1, 2, 3, 2, 3, 4, 2]))  # Output: [1, 2, 3, 3, 3, 4, 4]\n",
+          "raw_response": "from typing import List, Tuple\n\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    \"\"\" From a given list of integers, generate a list of rolling maximum element found until given moment\n    in the sequence.\n    >>> rolling_max([1, 2, 3, 2, 3, 4, 2])\n    [1, 2, 3, 3, 3, 4, 4]\n    \"\"\"\n    result = [numbers[0]]\n    max_so_far = numbers[0]\n    for i in range(1, len(numbers)):\n        if numbers[i] > max_so_far:\n            max_so_far = numbers[i]\n        result.append(max_so_far)\n    return result\n\nprint(rolling_max([1, 2, 3, 2, 3, 4, 2]))  # Output: [1, 2, 3, 3, 3, 4, 4]",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 131,
+            "total_tokens": 333,
+            "completion_tokens": 202,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 9.305847089999588,
+          "otps": 21.7067826331551
+        },
+        {
+          "task_id": "HumanEval/10",
+          "sample_index": 0,
+          "completion": "\ndef is_palindrome(string: str) -> bool:\n    \"\"\" Test if given string is a palindrome \"\"\"\n    return string == string[::-1]\n\ndef make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    >>> make_palindrome('')\n    ''\n    >>> make_palindrome('cat')\n    'catac'\n    >>> make_palindrome('cata')\n    'catac'\n    \"\"\"\n    # If the string is a palindrome, return it as is\n    if is_palindrome(string):\n        return string\n\n    # Find the longest postfix of the string that is a palindrome\n    for i in range(len(string)):\n        if is_palindrome(string[i:]):\n            # Reverse the prefix before the palindromic suffix\n            reversed_prefix = string[:i][::-1]\n            # Append the reversed prefix to the end of the string\n            return string + reversed_prefix\n    return string + string[::-1]  # If no palindrome is found, make a new string from scratch\n",
+          "raw_response": "```python\ndef is_palindrome(string: str) -> bool:\n    \"\"\" Test if given string is a palindrome \"\"\"\n    return string == string[::-1]\n\ndef make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    >>> make_palindrome('')\n    ''\n    >>> make_palindrome('cat')\n    'catac'\n    >>> make_palindrome('cata')\n    'catac'\n    \"\"\"\n    # If the string is a palindrome, return it as is\n    if is_palindrome(string):\n        return string\n\n    # Find the longest postfix of the string that is a palindrome\n    for i in range(len(string)):\n        if is_palindrome(string[i:]):\n            # Reverse the prefix before the palindromic suffix\n            reversed_prefix = string[:i][::-1]\n            # Append the reversed prefix to the end of the string\n            return string + reversed_prefix\n    return string + string[::-1]  # If no palindrome is found, make a new string from scratch\n```",
+          "extraction": "entry_point_block",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 173,
+            "total_tokens": 437,
+            "completion_tokens": 264,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 45.441591540991794,
+          "otps": 5.8096556711014795
+        },
+        {
+          "task_id": "HumanEval/11",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\n\ndef string_xor(a: str, b: str) -> str:\n    \"\"\" Input are two strings a and b consisting only of 1s and 0s.\n    Perform binary XOR on these inputs and return result also as a string.\n    >>> string_xor('010', '110')\n    '100'\n    \"\"\"\n    result = \"\"\n    for i in range(len(a)):\n        if a[i] == b[i]:\n            result += '0'\n        else:\n            result += '1'\n    return result\n\nprint(string_xor('010', '110'))  # Output: '100'\n",
+          "raw_response": "from typing import List\n\n\ndef string_xor(a: str, b: str) -> str:\n    \"\"\" Input are two strings a and b consisting only of 1s and 0s.\n    Perform binary XOR on these inputs and return result also as a string.\n    >>> string_xor('010', '110')\n    '100'\n    \"\"\"\n    result = \"\"\n    for i in range(len(a)):\n        if a[i] == b[i]:\n            result += '0'\n        else:\n            result += '1'\n    return result\n\nprint(string_xor('010', '110'))  # Output: '100'",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 113,
+            "total_tokens": 253,
+            "completion_tokens": 140,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 7.148123929975554,
+          "otps": 19.585558584527615
+        },
+        {
+          "task_id": "HumanEval/12",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List, Optional\n\n\ndef longest(strings: List[str]) -> Optional[str]:\n    \"\"\" Out of list of strings, return the longest one. Return the first one in case of multiple\n    strings of the same length. Return None in case the input list is empty.\n    >>> longest([])\n\n    >>> longest(['a', 'b', 'c'])\n    'a'\n    >>> longest(['a', 'bb', 'ccc'])\n    'ccc'\n    \"\"\"\n    if not strings:  # If the list is empty\n        return None\n\n    longest_string = strings[0]\n    for string in strings[1:]:\n        if len(string) > len(longest_string):\n            longest_string = string\n\n    return longest_string\n\n# Test cases\nprint(longest([]))  # Expected output: None\nprint(longest(['a', 'b', 'c']))  # Expected output: 'a'\nprint(longest(['a', 'bb', 'ccc']))  # Expected output: 'ccc'\n",
+          "raw_response": "from typing import List, Optional\n\n\ndef longest(strings: List[str]) -> Optional[str]:\n    \"\"\" Out of list of strings, return the longest one. Return the first one in case of multiple\n    strings of the same length. Return None in case the input list is empty.\n    >>> longest([])\n\n    >>> longest(['a', 'b', 'c'])\n    'a'\n    >>> longest(['a', 'bb', 'ccc'])\n    'ccc'\n    \"\"\"\n    if not strings:  # If the list is empty\n        return None\n\n    longest_string = strings[0]\n    for string in strings[1:]:\n        if len(string) > len(longest_string):\n            longest_string = string\n\n    return longest_string\n\n# Test cases\nprint(longest([]))  # Expected output: None\nprint(longest(['a', 'b', 'c']))  # Expected output: 'a'\nprint(longest(['a', 'bb', 'ccc']))  # Expected output: 'ccc'",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 133,
+            "total_tokens": 341,
+            "completion_tokens": 208,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 9.752367560984567,
+          "otps": 21.32815428656803
+        },
+        {
+          "task_id": "HumanEval/13",
+          "sample_index": 0,
+          "completion": "\ndef greatest_common_divisor(a: int, b: int) -> int:\n    \"\"\" Return a greatest common divisor of two integers a and b\n    \"\"\"\n    while a != b:\n        if a > b:\n            a = a - b\n        else:\n            b = b - a\n    return a + b\n",
+          "raw_response": "Here is the Python code that defines the function `greatest_common_divisor` with two parameters `a` and `b` and returns an integer, which is the greatest common divisor of `a` and `b`:\n\n```python\ndef greatest_common_divisor(a: int, b: int) -> int:\n    \"\"\" Return a greatest common divisor of two integers a and b\n    \"\"\"\n    while a != b:\n        if a > b:\n            a = a - b\n        else:\n            b = b - a\n    return a + b\n```\n\nThis function uses the Euclidean algorithm to find the greatest common divisor of `a` and `b`. It repeatedly subtracts the smaller number from the larger one until `a` and `b` are equal, at which point they have a common divisor and the remainder of the division is returned as the GCD.\n\nYou can test the function with the following code:\n\n```python\nprint(greatest_common_divisor(3, 5))  # Output: 1\nprint(greatest_common_divisor(25, 15))  # Output: 5\n```\n\nThe output matches the expected results from the prompt.",
+          "extraction": "entry_point_block",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 103,
+            "total_tokens": 351,
+            "completion_tokens": 248,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 12.510333067009924,
+          "otps": 19.82361290236009
+        },
+        {
+          "task_id": "HumanEval/14",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\ndef all_prefixes(string: str) -> List[str]:\n    \"\"\" Return list of all prefixes from shortest to longest of the input string\n    >>> all_prefixes('abc')\n    ['a', 'ab', 'abc']\n    \"\"\"\n    return [string[i: j] for i in range(len(string)) for j in range(i + 1, len(string) + 1)] \n\nprint(all_prefixes('abc'))\n",
+          "raw_response": "from typing import List\n\ndef all_prefixes(string: str) -> List[str]:\n    \"\"\" Return list of all prefixes from shortest to longest of the input string\n    >>> all_prefixes('abc')\n    ['a', 'ab', 'abc']\n    \"\"\"\n    return [string[i: j] for i in range(len(string)) for j in range(i + 1, len(string) + 1)] \n\nprint(all_prefixes('abc'))",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 90,
+            "total_tokens": 183,
+            "completion_tokens": 93,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 6.225407685007667,
+          "otps": 14.93878067198188
+        },
+        {
+          "task_id": "HumanEval/15",
+          "sample_index": 0,
+          "completion": "\ndef string_sequence(n: int) -> str:\n    \"\"\" Return a string containing space-delimited numbers starting from 0 upto n inclusive.\n    >>> string_sequence(0)\n    '0'\n    >>> string_sequence(5)\n    '0 1 2 3 4 5'\n    \"\"\"\n    return ' '.join(str(i) for i in range(n+1))\n",
+          "raw_response": "def string_sequence(n: int) -> str:\n    \"\"\" Return a string containing space-delimited numbers starting from 0 upto n inclusive.\n    >>> string_sequence(0)\n    '0'\n    >>> string_sequence(5)\n    '0 1 2 3 4 5'\n    \"\"\"\n    return ' '.join(str(i) for i in range(n+1))",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 99,
+            "total_tokens": 178,
+            "completion_tokens": 79,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 5.109804389998317,
+          "otps": 15.460474407715248
+        }
+      ]
+    },
+    {
+      "concurrency": 2,
+      "total_tokens": 2732,
+      "wall_s": 92.60347471301793,
+      "aggregate_otps": 29.502132705782188,
+      "requests": [
+        {
+          "task_id": "HumanEval/0",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n    min_diff = float('inf')\n    for i in range(len(numbers)):\n        for j in range(i + 1, len(numbers)):\n            diff = abs(numbers[i] - numbers[j])\n            if diff < min_diff:\n                return True\n        min_diff = min(min_diff, abs(numbers[i] - numbers[i - 1]))\n    return False\n\n\n# Test cases\nprint(has_close_elements([1.0, 2.0, 3.0], 0.5))  # False\nprint(has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3))  # True\n",
+          "raw_response": "from typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n    min_diff = float('inf')\n    for i in range(len(numbers)):\n        for j in range(i + 1, len(numbers)):\n            diff = abs(numbers[i] - numbers[j])\n            if diff < min_diff:\n                return True\n        min_diff = min(min_diff, abs(numbers[i] - numbers[i - 1]))\n    return False\n\n\n# Test cases\nprint(has_close_elements([1.0, 2.0, 3.0], 0.5))  # False\nprint(has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3))  # True",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 155,
+            "total_tokens": 422,
+            "completion_tokens": 267,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 15.460871415009024,
+          "otps": 17.26940175835129
+        },
+        {
+          "task_id": "HumanEval/1",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    stack = []\n    result = []\n    group = ''\n    for char in paren_string:\n        if char == ' ':\n            if group:\n                stack.append(group)\n                group = ''\n        else:\n            group += char\n            if char == ')':\n                stack.append(group)\n                group = ''\n    if group:\n        stack.append(group)\n    for i in range(len(stack)):\n        if i % 2 == 0:\n            result.append(''.join(stack[i]))\n    return result\n\nprint(separate_paren_groups('( ) (( )) (( )( ))')) # ['()', '(())', '(()())']\n",
+          "raw_response": "from typing import List\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    stack = []\n    result = []\n    group = ''\n    for char in paren_string:\n        if char == ' ':\n            if group:\n                stack.append(group)\n                group = ''\n        else:\n            group += char\n            if char == ')':\n                stack.append(group)\n                group = ''\n    if group:\n        stack.append(group)\n    for i in range(len(stack)):\n        if i % 2 == 0:\n            result.append(''.join(stack[i]))\n    return result\n\nprint(separate_paren_groups('( ) (( )) (( )( ))')) # ['()', '(())', '(()())']",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 146,
+            "total_tokens": 292,
+            "completion_tokens": 146,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 12.562990618986078,
+          "otps": 11.621436680797524
+        },
+        {
+          "task_id": "HumanEval/2",
+          "sample_index": 0,
+          "completion": "\ndef truncate_number(number: float) -> float:\n    \"\"\" Given a positive floating point number, it can be decomposed into\n    and integer part (largest integer smaller than given number) and decimals\n    (leftover part always smaller than 1).\n\n    Return the decimal part of the number.\n    >>> truncate_number(3.5)\n    0.5\n    \"\"\"\n    integer_part = int(number)\n    decimal_part = number - integer_part\n    return decimal_part\n",
+          "raw_response": "def truncate_number(number: float) -> float:\n    \"\"\" Given a positive floating point number, it can be decomposed into\n    and integer part (largest integer smaller than given number) and decimals\n    (leftover part always smaller than 1).\n\n    Return the decimal part of the number.\n    >>> truncate_number(3.5)\n    0.5\n    \"\"\"\n    integer_part = int(number)\n    decimal_part = number - integer_part\n    return decimal_part",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 116,
+            "total_tokens": 216,
+            "completion_tokens": 100,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 5.396627813985106,
+          "otps": 18.53009016868918
+        },
+        {
+          "task_id": "HumanEval/3",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\n\ndef below_zero(operations: List[int]) -> bool:\n    balance = 0\n    for op in operations:\n        balance += op\n        if balance < 0:\n            return True\n    return False\n\n\nprint(below_zero([1, 2, 3]))  # False\nprint(below_zero([1, 2, -4, 5]))  # True\nprint(below_zero([1, 2, -4, 0, 1]))  # False\nprint(below_zero([1, 2, -4, 0, 1, 2]))  # True\nprint(below_zero([1, 2, -4, 0, 1, 2, -3]))  # False\nprint(below_zero([1, 2, -4, 0, 1, 2, -3, 4]))  # False\nprint(below_zero([]))  # False\n",
+          "raw_response": "from typing import List\n\n\ndef below_zero(operations: List[int]) -> bool:\n    balance = 0\n    for op in operations:\n        balance += op\n        if balance < 0:\n            return True\n    return False\n\n\nprint(below_zero([1, 2, 3]))  # False\nprint(below_zero([1, 2, -4, 5]))  # True\nprint(below_zero([1, 2, -4, 0, 1]))  # False\nprint(below_zero([1, 2, -4, 0, 1, 2]))  # True\nprint(below_zero([1, 2, -4, 0, 1, 2, -3]))  # False\nprint(below_zero([1, 2, -4, 0, 1, 2, -3, 4]))  # False\nprint(below_zero([]))  # False",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 150,
+            "total_tokens": 356,
+            "completion_tokens": 206,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 13.42051056001219,
+          "otps": 15.349639574354084
+        },
+        {
+          "task_id": "HumanEval/4",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    \"\"\" For a given list of input numbers, calculate Mean Absolute Deviation\n    around the mean of this dataset.\n    Mean Absolute Deviation is the average absolute difference between each\n    element and a centerpoint (mean in this case):\n    MAD = average | x - x_mean |\n    >>> mean_absolute_deviation([1.0, 2.0, 3.0, 4.0])\n    1.0\n    \"\"\"\n    if not numbers:\n        return 0.0\n    mean = sum(numbers) / len(numbers)\n    deviations = [abs(n - mean) for n in numbers]\n    return sum(deviations) / len(deviations)\n\n# Test the function\nprint(mean_absolute_deviation([1.0, 2.0, 3.0, 4.0]))  # Output: 1.0\n",
+          "raw_response": "from typing import List\n\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    \"\"\" For a given list of input numbers, calculate Mean Absolute Deviation\n    around the mean of this dataset.\n    Mean Absolute Deviation is the average absolute difference between each\n    element and a centerpoint (mean in this case):\n    MAD = average | x - x_mean |\n    >>> mean_absolute_deviation([1.0, 2.0, 3.0, 4.0])\n    1.0\n    \"\"\"\n    if not numbers:\n        return 0.0\n    mean = sum(numbers) / len(numbers)\n    deviations = [abs(n - mean) for n in numbers]\n    return sum(deviations) / len(deviations)\n\n# Test the function\nprint(mean_absolute_deviation([1.0, 2.0, 3.0, 4.0]))  # Output: 1.0",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 148,
+            "total_tokens": 345,
+            "completion_tokens": 197,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 13.45357291700202,
+          "otps": 14.642950331137705
+        },
+        {
+          "task_id": "HumanEval/5",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Insert a number 'delimeter' between every two consecutive elements of input list `numbers'\n    >>> intersperse([], 4)\n    []\n    >>> intersperse([1, 2, 3], 4)\n    [1, 4, 2, 4, 3]\n    \"\"\"\n    result = []\n    for i, num in enumerate(numbers):\n        result.append(num)\n        if i < len(numbers) - 1:\n            result.append(delimeter)\n    return result\n\nprint(intersperse([], 4))  # []\nprint(intersperse([1, 2, 3], 4))  # [1, 4, 2, 4, 3]\n",
+          "raw_response": "from typing import List\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Insert a number 'delimeter' between every two consecutive elements of input list `numbers'\n    >>> intersperse([], 4)\n    []\n    >>> intersperse([1, 2, 3], 4)\n    [1, 4, 2, 4, 3]\n    \"\"\"\n    result = []\n    for i, num in enumerate(numbers):\n        result.append(num)\n        if i < len(numbers) - 1:\n            result.append(delimeter)\n    return result\n\nprint(intersperse([], 4))  # []\nprint(intersperse([1, 2, 3], 4))  # [1, 4, 2, 4, 3]",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 123,
+            "total_tokens": 293,
+            "completion_tokens": 170,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 10.12833564999164,
+          "otps": 16.78459382417291
+        },
+        {
+          "task_id": "HumanEval/6",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    paren_string = paren_string.replace(' ', '')  # Remove spaces\n    stack = []\n    result = []\n    for char in paren_string:\n        if char == '(':\n            stack.append(char)\n        elif char == ')':\n            if stack and stack[-1] == '(':\n                result.append(len(stack))\n                stack.pop()\n            else:\n                stack.append(char)\n    return result\n\n# Test the function\nprint(parse_nested_parens('(()()) ((())) () ((())()())'))  # Output: [2, 3, 1, 3]\n",
+          "raw_response": "from typing import List\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    paren_string = paren_string.replace(' ', '')  # Remove spaces\n    stack = []\n    result = []\n    for char in paren_string:\n        if char == '(':\n            stack.append(char)\n        elif char == ')':\n            if stack and stack[-1] == '(':\n                result.append(len(stack))\n                stack.pop()\n            else:\n                stack.append(char)\n    return result\n\n# Test the function\nprint(parse_nested_parens('(()()) ((())) () ((())()())'))  # Output: [2, 3, 1, 3]",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 143,
+            "total_tokens": 282,
+            "completion_tokens": 139,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 12.75446629698854,
+          "otps": 10.898143188697698
+        },
+        {
+          "task_id": "HumanEval/7",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that contain given substring\n    >>> filter_by_substring([], 'a')\n    []\n    >>> filter_by_substring(['abc', 'bacd', 'cde', 'array'], 'a')\n    ['abc', 'bacd', 'array']\n    \"\"\"\n    return [string for string in strings if substring in string]\n",
+          "raw_response": "from typing import List\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that contain given substring\n    >>> filter_by_substring([], 'a')\n    []\n    >>> filter_by_substring(['abc', 'bacd', 'cde', 'array'], 'a')\n    ['abc', 'bacd', 'array']\n    \"\"\"\n    return [string for string in strings if substring in string]",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 124,
+            "total_tokens": 225,
+            "completion_tokens": 101,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 5.158968341012951,
+          "otps": 19.577557628541076
+        },
+        {
+          "task_id": "HumanEval/8",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List, Tuple\n\n\ndef sum_product(numbers: List[int]) -> Tuple[int, int]:\n    \"\"\" For a given list of integers, return a tuple consisting of a sum and a product of all the integers in a list.\n    Empty sum should be equal to 0 and empty product should be equal to 1.\n    >>> sum_product([])\n    (0, 1)\n    >>> sum_product([1, 2, 3, 4])\n    (10, 24)\n    \"\"\"\n    if not numbers:\n        return (0, 1)\n    else:\n        return (sum(numbers), 1) if numbers[0] != 0 else (sum(numbers[1:]), numbers[0] * numbers[1])\n\n# Test cases\nprint(sum_product([]))  # Expected output: (0, 1)\nprint(sum_product([1, 2, 3, 4]))  # Expected output: (10, 24)\n",
+          "raw_response": "from typing import List, Tuple\n\n\ndef sum_product(numbers: List[int]) -> Tuple[int, int]:\n    \"\"\" For a given list of integers, return a tuple consisting of a sum and a product of all the integers in a list.\n    Empty sum should be equal to 0 and empty product should be equal to 1.\n    >>> sum_product([])\n    (0, 1)\n    >>> sum_product([1, 2, 3, 4])\n    (10, 24)\n    \"\"\"\n    if not numbers:\n        return (0, 1)\n    else:\n        return (sum(numbers), 1) if numbers[0] != 0 else (sum(numbers[1:]), numbers[0] * numbers[1])\n\n# Test cases\nprint(sum_product([]))  # Expected output: (0, 1)\nprint(sum_product([1, 2, 3, 4]))  # Expected output: (10, 24)",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 143,
+            "total_tokens": 348,
+            "completion_tokens": 205,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 11.638674863002962,
+          "otps": 17.61368905077453
+        },
+        {
+          "task_id": "HumanEval/9",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List, Tuple\n\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    \"\"\" From a given list of integers, generate a list of rolling maximum element found until given moment\n    in the sequence.\n    >>> rolling_max([1, 2, 3, 2, 3, 4, 2])\n    [1, 2, 3, 3, 3, 4, 4]\n    \"\"\"\n    result = [numbers[0]]\n    max_so_far = numbers[0]\n    \n    for i in range(1, len(numbers)):\n        if numbers[i] > max_so_far:\n            max_so_far = numbers[i]\n        result.append(max_so_far)\n    \n    return result\n\nprint(rolling_max([1, 2, 3, 2, 3, 4, 2]))  # Output: [1, 2, 3, 3, 3, 4, 4]\n",
+          "raw_response": "from typing import List, Tuple\n\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    \"\"\" From a given list of integers, generate a list of rolling maximum element found until given moment\n    in the sequence.\n    >>> rolling_max([1, 2, 3, 2, 3, 4, 2])\n    [1, 2, 3, 3, 3, 4, 4]\n    \"\"\"\n    result = [numbers[0]]\n    max_so_far = numbers[0]\n    \n    for i in range(1, len(numbers)):\n        if numbers[i] > max_so_far:\n            max_so_far = numbers[i]\n        result.append(max_so_far)\n    \n    return result\n\nprint(rolling_max([1, 2, 3, 2, 3, 4, 2]))  # Output: [1, 2, 3, 3, 3, 4, 4]",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 131,
+            "total_tokens": 335,
+            "completion_tokens": 204,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 12.894770796992816,
+          "otps": 15.820366504503884
+        },
+        {
+          "task_id": "HumanEval/10",
+          "sample_index": 0,
+          "completion": "\ndef is_palindrome(string: str) -> bool:\n    \"\"\" Test if given string is a palindrome \"\"\"\n    return string == string[::-1]\n\ndef make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    >>> make_palindrome('')\n    ''\n    >>> make_palindrome('cat')\n    'catac'\n    >>> make_palindrome('cata')\n    'catac'\n    \"\"\"\n    # If the string is a palindrome, return it as is\n    if is_palindrome(string):\n        return string\n\n    # Find the longest postfix of the string that is a palindrome\n    for i in range(len(string)):\n        if is_palindrome(string[i:]):\n            # Reverse the prefix before the palindromic suffix\n            reversed_prefix = string[:i][::-1]\n            # Append the reversed prefix to the end of the string\n            return string + reversed_prefix\n    return string + string[::-1]  # If no palindrome is found, make a new string from scratch\n",
+          "raw_response": "```python\ndef is_palindrome(string: str) -> bool:\n    \"\"\" Test if given string is a palindrome \"\"\"\n    return string == string[::-1]\n\ndef make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    >>> make_palindrome('')\n    ''\n    >>> make_palindrome('cat')\n    'catac'\n    >>> make_palindrome('cata')\n    'catac'\n    \"\"\"\n    # If the string is a palindrome, return it as is\n    if is_palindrome(string):\n        return string\n\n    # Find the longest postfix of the string that is a palindrome\n    for i in range(len(string)):\n        if is_palindrome(string[i:]):\n            # Reverse the prefix before the palindromic suffix\n            reversed_prefix = string[:i][::-1]\n            # Append the reversed prefix to the end of the string\n            return string + reversed_prefix\n    return string + string[::-1]  # If no palindrome is found, make a new string from scratch\n```",
+          "extraction": "entry_point_block",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 173,
+            "total_tokens": 437,
+            "completion_tokens": 264,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 19.031030492013087,
+          "otps": 13.87208118397977
+        },
+        {
+          "task_id": "HumanEval/11",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\n\ndef string_xor(a: str, b: str) -> str:\n    \"\"\" Input are two strings a and b consisting only of 1s and 0s.\n    Perform binary XOR on these inputs and return result also as a string.\n    >>> string_xor('010', '110')\n    '100'\n    \"\"\"\n    result = \"\"\n    for i in range(len(a)):\n        if a[i] == b[i]:\n            result += '0'\n        else:\n            result += '1'\n    return result\n\nprint(string_xor('010', '110'))  # Output: '100'\n",
+          "raw_response": "from typing import List\n\n\ndef string_xor(a: str, b: str) -> str:\n    \"\"\" Input are two strings a and b consisting only of 1s and 0s.\n    Perform binary XOR on these inputs and return result also as a string.\n    >>> string_xor('010', '110')\n    '100'\n    \"\"\"\n    result = \"\"\n    for i in range(len(a)):\n        if a[i] == b[i]:\n            result += '0'\n        else:\n            result += '1'\n    return result\n\nprint(string_xor('010', '110'))  # Output: '100'",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 113,
+            "total_tokens": 253,
+            "completion_tokens": 140,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 9.782019081991166,
+          "otps": 14.311973716933547
+        },
+        {
+          "task_id": "HumanEval/12",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List, Optional\n\n\ndef longest(strings: List[str]) -> Optional[str]:\n    \"\"\" Out of list of strings, return the longest one. Return the first one in case of multiple\n    strings of the same length. Return None in case the input list is empty.\n    >>> longest([])\n\n    >>> longest(['a', 'b', 'c'])\n    'a'\n    >>> longest(['a', 'bb', 'ccc'])\n    'ccc'\n    \"\"\"\n    if not strings:  # If the list is empty\n        return None\n\n    longest_string = strings[0]\n    for string in strings[1:]:\n        if len(string) > len(longest_string):\n            longest_string = string\n\n    return longest_string\n\n# Test cases\nprint(longest([]))  # Expected output: None\nprint(longest(['a', 'b', 'c']))  # Expected output: 'a'\nprint(longest(['a', 'bb', 'ccc']))  # Expected output: 'ccc'\n",
+          "raw_response": "from typing import List, Optional\n\n\ndef longest(strings: List[str]) -> Optional[str]:\n    \"\"\" Out of list of strings, return the longest one. Return the first one in case of multiple\n    strings of the same length. Return None in case the input list is empty.\n    >>> longest([])\n\n    >>> longest(['a', 'b', 'c'])\n    'a'\n    >>> longest(['a', 'bb', 'ccc'])\n    'ccc'\n    \"\"\"\n    if not strings:  # If the list is empty\n        return None\n\n    longest_string = strings[0]\n    for string in strings[1:]:\n        if len(string) > len(longest_string):\n            longest_string = string\n\n    return longest_string\n\n# Test cases\nprint(longest([]))  # Expected output: None\nprint(longest(['a', 'b', 'c']))  # Expected output: 'a'\nprint(longest(['a', 'bb', 'ccc']))  # Expected output: 'ccc'",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 133,
+            "total_tokens": 341,
+            "completion_tokens": 208,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 14.082010805985192,
+          "otps": 14.77061783758858
+        },
+        {
+          "task_id": "HumanEval/13",
+          "sample_index": 0,
+          "completion": "\ndef greatest_common_divisor(a: int, b: int) -> int:\n    \"\"\" Return a greatest common divisor of two integers a and b\n    \"\"\"\n    while a != 0:\n        a, b = b % a, a\n    return b\n\nprint(greatest_common_divisor(3, 5))  # Output: 1\nprint(greatest_common_divisor(25, 15))  # Output: 5\n",
+          "raw_response": "Here is the Python code that defines the function `greatest_common_divisor` with two parameters `a` and `b` and returns an integer as their greatest common divisor:\n\n```python\ndef greatest_common_divisor(a: int, b: int) -> int:\n    \"\"\" Return a greatest common divisor of two integers a and b\n    \"\"\"\n    while a != 0:\n        a, b = b % a, a\n    return b\n\nprint(greatest_common_divisor(3, 5))  # Output: 1\nprint(greatest_common_divisor(25, 15))  # Output: 5\n```\n\nThe function uses the Euclidean algorithm to find the greatest common divisor of `a` and `b`. It repeatedly replaces `a` with `b` and `b` with the remainder of the division of `b` by `a`, until `a` becomes zero. The final value of `b` is the greatest common divisor of the original `a` and `b`.",
+          "extraction": "entry_point_block",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 103,
+            "total_tokens": 317,
+            "completion_tokens": 214,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 17.51184415500029,
+          "otps": 12.22030062087407
+        },
+        {
+          "task_id": "HumanEval/14",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\ndef all_prefixes(string: str) -> List[str]:\n    \"\"\" Return list of all prefixes from shortest to longest of the input string\n    >>> all_prefixes('abc')\n    ['a', 'ab', 'abc']\n    \"\"\"\n    prefixes = [string[:i] for i in range(len(string))]\n    return prefixes\n\nif __name__ == '__main__':\n    import doctest\n    doctest.testmod()\n",
+          "raw_response": "from typing import List\n\ndef all_prefixes(string: str) -> List[str]:\n    \"\"\" Return list of all prefixes from shortest to longest of the input string\n    >>> all_prefixes('abc')\n    ['a', 'ab', 'abc']\n    \"\"\"\n    prefixes = [string[:i] for i in range(len(string))]\n    return prefixes\n\nif __name__ == '__main__':\n    import doctest\n    doctest.testmod()",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 90,
+            "total_tokens": 182,
+            "completion_tokens": 92,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 6.194569162995322,
+          "otps": 14.851718913654736
+        },
+        {
+          "task_id": "HumanEval/15",
+          "sample_index": 0,
+          "completion": "\ndef string_sequence(n: int) -> str:\n    \"\"\" Return a string containing space-delimited numbers starting from 0 upto n inclusive.\n    >>> string_sequence(0)\n    '0'\n    >>> string_sequence(5)\n    '0 1 2 3 4 5'\n    \"\"\"\n    return ' '.join(str(i) for i in range(n+1))\n",
+          "raw_response": "def string_sequence(n: int) -> str:\n    \"\"\" Return a string containing space-delimited numbers starting from 0 upto n inclusive.\n    >>> string_sequence(0)\n    '0'\n    >>> string_sequence(5)\n    '0 1 2 3 4 5'\n    \"\"\"\n    return ' '.join(str(i) for i in range(n+1))",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 99,
+            "total_tokens": 178,
+            "completion_tokens": 79,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 4.17100154000218,
+          "otps": 18.94029509276055
+        }
+      ]
+    },
+    {
+      "concurrency": 4,
+      "total_tokens": 2763,
+      "wall_s": 76.73252836000756,
+      "aggregate_otps": 36.00819703264275,
+      "requests": [
+        {
+          "task_id": "HumanEval/0",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n    min_diff = float('inf')\n    for i in range(len(numbers)):\n        for j in range(i + 1, len(numbers)):\n            diff = abs(numbers[i] - numbers[j])\n            if diff < min_diff:\n                return True\n        min_diff = min(min_diff, abs(numbers[i] - numbers[i - 1]))\n    return False\n\n\n# Test cases\nprint(has_close_elements([1.0, 2.0, 3.0], 0.5))  # False\nprint(has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3))  # True\n",
+          "raw_response": "from typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n    min_diff = float('inf')\n    for i in range(len(numbers)):\n        for j in range(i + 1, len(numbers)):\n            diff = abs(numbers[i] - numbers[j])\n            if diff < min_diff:\n                return True\n        min_diff = min(min_diff, abs(numbers[i] - numbers[i - 1]))\n    return False\n\n\n# Test cases\nprint(has_close_elements([1.0, 2.0, 3.0], 0.5))  # False\nprint(has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3))  # True",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 155,
+            "total_tokens": 422,
+            "completion_tokens": 267,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 25.612051398988115,
+          "otps": 10.42477995380521
+        },
+        {
+          "task_id": "HumanEval/1",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    stack = []\n    result = []\n    group = ''\n    for char in paren_string:\n        if char == ' ':\n            if group:\n                stack.append(group)\n                group = ''\n        else:\n            group += char\n            if char == ')':\n                stack.append(group)\n                group = ''\n    if group:\n        stack.append(group)\n    for i in range(len(stack)):\n        if i % 2 == 0:\n            result.append(''.join(stack[i]))\n    return result\n\nprint(separate_paren_groups('( ) (( )) (( )( ))')) # ['()', '(())', '(()())']\n",
+          "raw_response": "from typing import List\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    stack = []\n    result = []\n    group = ''\n    for char in paren_string:\n        if char == ' ':\n            if group:\n                stack.append(group)\n                group = ''\n        else:\n            group += char\n            if char == ')':\n                stack.append(group)\n                group = ''\n    if group:\n        stack.append(group)\n    for i in range(len(stack)):\n        if i % 2 == 0:\n            result.append(''.join(stack[i]))\n    return result\n\nprint(separate_paren_groups('( ) (( )) (( )( ))')) # ['()', '(())', '(()())']",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 146,
+            "total_tokens": 292,
+            "completion_tokens": 146,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 21.515247337025357,
+          "otps": 6.785885270709864
+        },
+        {
+          "task_id": "HumanEval/2",
+          "sample_index": 0,
+          "completion": "\ndef truncate_number(number: float) -> float:\n    \"\"\" Given a positive floating point number, it can be decomposed into\n    and integer part (largest integer smaller than given number) and decimals\n    (leftover part always smaller than 1).\n\n    Return the decimal part of the number.\n    >>> truncate_number(3.5)\n    0.5\n    \"\"\"\n    integer_part = int(number)\n    decimal_part = number - integer_part\n    return decimal_part\n",
+          "raw_response": "def truncate_number(number: float) -> float:\n    \"\"\" Given a positive floating point number, it can be decomposed into\n    and integer part (largest integer smaller than given number) and decimals\n    (leftover part always smaller than 1).\n\n    Return the decimal part of the number.\n    >>> truncate_number(3.5)\n    0.5\n    \"\"\"\n    integer_part = int(number)\n    decimal_part = number - integer_part\n    return decimal_part",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 116,
+            "total_tokens": 216,
+            "completion_tokens": 100,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 7.226861950010061,
+          "otps": 13.837264457481547
+        },
+        {
+          "task_id": "HumanEval/3",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\n\ndef below_zero(operations: List[int]) -> bool:\n    balance = 0\n    for op in operations:\n        balance += op\n        if balance < 0:\n            return True\n    return False\n\n\nprint(below_zero([1, 2, 3]))  # False\nprint(below_zero([1, 2, -4, 5]))  # True\nprint(below_zero([1, 2, -4, 0, 1]))  # False\nprint(below_zero([1, 2, -4, 0, 1, 2]))  # True\nprint(below_zero([1, 2, -4, 0, 1, 2, -3]))  # False\nprint(below_zero([1, 2, -4, 0, 1, 2, -3, 4]))  # False\nprint(below_zero([]))  # False\n",
+          "raw_response": "from typing import List\n\n\ndef below_zero(operations: List[int]) -> bool:\n    balance = 0\n    for op in operations:\n        balance += op\n        if balance < 0:\n            return True\n    return False\n\n\nprint(below_zero([1, 2, 3]))  # False\nprint(below_zero([1, 2, -4, 5]))  # True\nprint(below_zero([1, 2, -4, 0, 1]))  # False\nprint(below_zero([1, 2, -4, 0, 1, 2]))  # True\nprint(below_zero([1, 2, -4, 0, 1, 2, -3]))  # False\nprint(below_zero([1, 2, -4, 0, 1, 2, -3, 4]))  # False\nprint(below_zero([]))  # False",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 150,
+            "total_tokens": 356,
+            "completion_tokens": 206,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 19.23176923202118,
+          "otps": 10.71144300426645
+        },
+        {
+          "task_id": "HumanEval/4",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    \"\"\" For a given list of input numbers, calculate Mean Absolute Deviation\n    around the mean of this dataset.\n    Mean Absolute Deviation is the average absolute difference between each\n    element and a centerpoint (mean in this case):\n    MAD = average | x - x_mean |\n    >>> mean_absolute_deviation([1.0, 2.0, 3.0, 4.0])\n    1.0\n    \"\"\"\n    if not numbers:\n        return 0.0\n    mean = sum(numbers) / len(numbers)\n    deviations = [abs(n - mean) for n in numbers]\n    return sum(deviations) / len(deviations)\n\n# Test the function\nprint(mean_absolute_deviation([1.0, 2.0, 3.0, 4.0]))  # Output: 1.0\n",
+          "raw_response": "from typing import List\n\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    \"\"\" For a given list of input numbers, calculate Mean Absolute Deviation\n    around the mean of this dataset.\n    Mean Absolute Deviation is the average absolute difference between each\n    element and a centerpoint (mean in this case):\n    MAD = average | x - x_mean |\n    >>> mean_absolute_deviation([1.0, 2.0, 3.0, 4.0])\n    1.0\n    \"\"\"\n    if not numbers:\n        return 0.0\n    mean = sum(numbers) / len(numbers)\n    deviations = [abs(n - mean) for n in numbers]\n    return sum(deviations) / len(deviations)\n\n# Test the function\nprint(mean_absolute_deviation([1.0, 2.0, 3.0, 4.0]))  # Output: 1.0",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 148,
+            "total_tokens": 345,
+            "completion_tokens": 197,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 19.585888292989694,
+          "otps": 10.058262206596547
+        },
+        {
+          "task_id": "HumanEval/5",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Insert a number 'delimeter' between every two consecutive elements of input list `numbers'\n    >>> intersperse([], 4)\n    []\n    >>> intersperse([1, 2, 3], 4)\n    [1, 4, 2, 4, 3]\n    \"\"\"\n    result = []\n    for i, num in enumerate(numbers):\n        result.append(num)\n        if i < len(numbers) - 1:\n            result.append(delimeter)\n    return result\n\nprint(intersperse([], 4))  # []\nprint(intersperse([1, 2, 3], 4))  # [1, 4, 2, 4, 3]\n",
+          "raw_response": "from typing import List\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Insert a number 'delimeter' between every two consecutive elements of input list `numbers'\n    >>> intersperse([], 4)\n    []\n    >>> intersperse([1, 2, 3], 4)\n    [1, 4, 2, 4, 3]\n    \"\"\"\n    result = []\n    for i, num in enumerate(numbers):\n        result.append(num)\n        if i < len(numbers) - 1:\n            result.append(delimeter)\n    return result\n\nprint(intersperse([], 4))  # []\nprint(intersperse([1, 2, 3], 4))  # [1, 4, 2, 4, 3]",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 123,
+            "total_tokens": 293,
+            "completion_tokens": 170,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 18.365619877004065,
+          "otps": 9.256425927276224
+        },
+        {
+          "task_id": "HumanEval/6",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    paren_string = paren_string.replace(' ', '')  # Remove spaces\n    stack = []\n    result = []\n    for char in paren_string:\n        if char == '(':\n            stack.append(char)\n        elif char == ')':\n            if stack and stack[-1] == '(':\n                result.append(len(stack))\n                stack.pop()\n            else:\n                stack.append(char)\n    return result\n\n# Test the function\nprint(parse_nested_parens('(()()) ((())) () ((())()())'))  # Output: [2, 3, 1, 3]\n",
+          "raw_response": "from typing import List\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    paren_string = paren_string.replace(' ', '')  # Remove spaces\n    stack = []\n    result = []\n    for char in paren_string:\n        if char == '(':\n            stack.append(char)\n        elif char == ')':\n            if stack and stack[-1] == '(':\n                result.append(len(stack))\n                stack.pop()\n            else:\n                stack.append(char)\n    return result\n\n# Test the function\nprint(parse_nested_parens('(()()) ((())) () ((())()())'))  # Output: [2, 3, 1, 3]",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 143,
+            "total_tokens": 282,
+            "completion_tokens": 139,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 23.02457146398956,
+          "otps": 6.037028755014879
+        },
+        {
+          "task_id": "HumanEval/7",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that contain given substring\n    >>> filter_by_substring([], 'a')\n    []\n    >>> filter_by_substring(['abc', 'bacd', 'cde', 'array'], 'a')\n    ['abc', 'bacd', 'array']\n    \"\"\"\n    return [string for string in strings if substring in string]\n",
+          "raw_response": "from typing import List\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that contain given substring\n    >>> filter_by_substring([], 'a')\n    []\n    >>> filter_by_substring(['abc', 'bacd', 'cde', 'array'], 'a')\n    ['abc', 'bacd', 'array']\n    \"\"\"\n    return [string for string in strings if substring in string]",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 124,
+            "total_tokens": 225,
+            "completion_tokens": 101,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 7.71547430800274,
+          "otps": 13.090575636450442
+        },
+        {
+          "task_id": "HumanEval/8",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List, Tuple\n\n\ndef sum_product(numbers: List[int]) -> Tuple[int, int]:\n    \"\"\" For a given list of integers, return a tuple consisting of a sum and a product of all the integers in a list.\n    Empty sum should be equal to 0 and empty product should be equal to 1.\n    >>> sum_product([])\n    (0, 1)\n    >>> sum_product([1, 2, 3, 4])\n    (10, 24)\n    \"\"\"\n    if not numbers:\n        return (0, 1)\n    else:\n        return (sum(numbers), 1) if numbers[0] != 0 else (sum(numbers[1:]), numbers[0] * numbers[1])\n\n# Test cases\nprint(sum_product([]))  # Expected output: (0, 1)\nprint(sum_product([1, 2, 3, 4]))  # Expected output: (10, 24)\n",
+          "raw_response": "from typing import List, Tuple\n\n\ndef sum_product(numbers: List[int]) -> Tuple[int, int]:\n    \"\"\" For a given list of integers, return a tuple consisting of a sum and a product of all the integers in a list.\n    Empty sum should be equal to 0 and empty product should be equal to 1.\n    >>> sum_product([])\n    (0, 1)\n    >>> sum_product([1, 2, 3, 4])\n    (10, 24)\n    \"\"\"\n    if not numbers:\n        return (0, 1)\n    else:\n        return (sum(numbers), 1) if numbers[0] != 0 else (sum(numbers[1:]), numbers[0] * numbers[1])\n\n# Test cases\nprint(sum_product([]))  # Expected output: (0, 1)\nprint(sum_product([1, 2, 3, 4]))  # Expected output: (10, 24)",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 143,
+            "total_tokens": 348,
+            "completion_tokens": 205,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 20.348750133998692,
+          "otps": 10.074328823640426
+        },
+        {
+          "task_id": "HumanEval/9",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List, Tuple\n\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    \"\"\" From a given list of integers, generate a list of rolling maximum element found until given moment\n    in the sequence.\n    >>> rolling_max([1, 2, 3, 2, 3, 4, 2])\n    [1, 2, 3, 3, 3, 4, 4]\n    \"\"\"\n    result = [numbers[0]]\n    max_so_far = numbers[0]\n    for i in range(1, len(numbers)):\n        if numbers[i] > max_so_far:\n            max_so_far = numbers[i]\n        result.append(max_so_far)\n    return result\n\nprint(rolling_max([1, 2, 3, 2, 3, 4, 2]))  # Output: [1, 2, 3, 3, 3, 4, 4]\n",
+          "raw_response": "from typing import List, Tuple\n\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    \"\"\" From a given list of integers, generate a list of rolling maximum element found until given moment\n    in the sequence.\n    >>> rolling_max([1, 2, 3, 2, 3, 4, 2])\n    [1, 2, 3, 3, 3, 4, 4]\n    \"\"\"\n    result = [numbers[0]]\n    max_so_far = numbers[0]\n    for i in range(1, len(numbers)):\n        if numbers[i] > max_so_far:\n            max_so_far = numbers[i]\n        result.append(max_so_far)\n    return result\n\nprint(rolling_max([1, 2, 3, 2, 3, 4, 2]))  # Output: [1, 2, 3, 3, 3, 4, 4]",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 131,
+            "total_tokens": 333,
+            "completion_tokens": 202,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 21.85066538801766,
+          "otps": 9.244569737943614
+        },
+        {
+          "task_id": "HumanEval/10",
+          "sample_index": 0,
+          "completion": "\ndef is_palindrome(string: str) -> bool:\n    \"\"\" Test if given string is a palindrome \"\"\"\n    return string == string[::-1]\n\ndef make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    >>> make_palindrome('')\n    ''\n    >>> make_palindrome('cat')\n    'catac'\n    >>> make_palindrome('cata')\n    'catac'\n    \"\"\"\n    # If the string is a palindrome, return it as is\n    if is_palindrome(string):\n        return string\n\n    # Find the longest postfix of the string that is a palindrome\n    for i in range(len(string)):\n        if is_palindrome(string[i:]):\n            # Reverse the prefix before the palindromic suffix\n            reversed_prefix = string[:i][::-1]\n            # Append the reversed prefix to the end of the string\n            return string + reversed_prefix\n    return string + string[::-1]  # If no palindrome is found, make a new string from scratch\n",
+          "raw_response": "```python\ndef is_palindrome(string: str) -> bool:\n    \"\"\" Test if given string is a palindrome \"\"\"\n    return string == string[::-1]\n\ndef make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    >>> make_palindrome('')\n    ''\n    >>> make_palindrome('cat')\n    'catac'\n    >>> make_palindrome('cata')\n    'catac'\n    \"\"\"\n    # If the string is a palindrome, return it as is\n    if is_palindrome(string):\n        return string\n\n    # Find the longest postfix of the string that is a palindrome\n    for i in range(len(string)):\n        if is_palindrome(string[i:]):\n            # Reverse the prefix before the palindromic suffix\n            reversed_prefix = string[:i][::-1]\n            # Append the reversed prefix to the end of the string\n            return string + reversed_prefix\n    return string + string[::-1]  # If no palindrome is found, make a new string from scratch\n```",
+          "extraction": "entry_point_block",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 173,
+            "total_tokens": 437,
+            "completion_tokens": 264,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 28.75141044400516,
+          "otps": 9.18215822886858
+        },
+        {
+          "task_id": "HumanEval/11",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\n\ndef string_xor(a: str, b: str) -> str:\n    \"\"\" Input are two strings a and b consisting only of 1s and 0s.\n    Perform binary XOR on these inputs and return result also as a string.\n    >>> string_xor('010', '110')\n    '100'\n    \"\"\"\n    result = \"\"\n    for i in range(len(a)):\n        if a[i] == b[i]:\n            result += '0'\n        else:\n            result += '1'\n    return result\n\nprint(string_xor('010', '110'))  # Output: '100'\n",
+          "raw_response": "from typing import List\n\n\ndef string_xor(a: str, b: str) -> str:\n    \"\"\" Input are two strings a and b consisting only of 1s and 0s.\n    Perform binary XOR on these inputs and return result also as a string.\n    >>> string_xor('010', '110')\n    '100'\n    \"\"\"\n    result = \"\"\n    for i in range(len(a)):\n        if a[i] == b[i]:\n            result += '0'\n        else:\n            result += '1'\n    return result\n\nprint(string_xor('010', '110'))  # Output: '100'",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 113,
+            "total_tokens": 252,
+            "completion_tokens": 139,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 14.33511152799474,
+          "otps": 9.696471473455215
+        },
+        {
+          "task_id": "HumanEval/12",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List, Optional\n\n\ndef longest(strings: List[str]) -> Optional[str]:\n    \"\"\" Out of list of strings, return the longest one. Return the first one in case of multiple\n    strings of the same length. Return None in case the input list is empty.\n    >>> longest([])\n\n    >>> longest(['a', 'b', 'c'])\n    'a'\n    >>> longest(['a', 'bb', 'ccc'])\n    'ccc'\n    \"\"\"\n    if not strings:  # If the list is empty\n        return None\n\n    longest_string = strings[0]\n    for string in strings[1:]:\n        if len(string) > len(longest_string):\n            longest_string = string\n\n    return longest_string\n\n# Test cases\nprint(longest([]))  # Expected output: None\nprint(longest(['a', 'b', 'c']))  # Expected output: 'a'\nprint(longest(['a', 'bb', 'ccc']))  # Expected output: 'ccc'\n",
+          "raw_response": "from typing import List, Optional\n\n\ndef longest(strings: List[str]) -> Optional[str]:\n    \"\"\" Out of list of strings, return the longest one. Return the first one in case of multiple\n    strings of the same length. Return None in case the input list is empty.\n    >>> longest([])\n\n    >>> longest(['a', 'b', 'c'])\n    'a'\n    >>> longest(['a', 'bb', 'ccc'])\n    'ccc'\n    \"\"\"\n    if not strings:  # If the list is empty\n        return None\n\n    longest_string = strings[0]\n    for string in strings[1:]:\n        if len(string) > len(longest_string):\n            longest_string = string\n\n    return longest_string\n\n# Test cases\nprint(longest([]))  # Expected output: None\nprint(longest(['a', 'b', 'c']))  # Expected output: 'a'\nprint(longest(['a', 'bb', 'ccc']))  # Expected output: 'ccc'",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 133,
+            "total_tokens": 341,
+            "completion_tokens": 208,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 22.24076420298661,
+          "otps": 9.352196628750223
+        },
+        {
+          "task_id": "HumanEval/13",
+          "sample_index": 0,
+          "completion": "\ndef greatest_common_divisor(a: int, b: int) -> int:\n    \"\"\" Return a greatest common divisor of two integers a and b\n    \"\"\"\n    while a != b:\n        if a > b:\n            a = a - b\n        else:\n            b = b - a\n    return a + b\n",
+          "raw_response": "Here is the Python code that defines the function `greatest_common_divisor` with two parameters `a` and `b` and returns an integer, which is the greatest common divisor of `a` and `b`:\n\n```python\ndef greatest_common_divisor(a: int, b: int) -> int:\n    \"\"\" Return a greatest common divisor of two integers a and b\n    \"\"\"\n    while a != b:\n        if a > b:\n            a = a - b\n        else:\n            b = b - a\n    return a + b\n```\n\nThis function uses the Euclidean algorithm to find the greatest common divisor of `a` and `b`. It repeatedly subtracts the smaller number from the larger one until `a` and `b` are equal, at which point they have a common divisor and the remainder of the division is returned as the GCD.\n\nYou can test the function with the following code:\n\n```python\nprint(greatest_common_divisor(3, 5))  # Output: 1\nprint(greatest_common_divisor(25, 15))  # Output: 5\n```\n\nThe output matches the expected results from the prompt.",
+          "extraction": "entry_point_block",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 103,
+            "total_tokens": 351,
+            "completion_tokens": 248,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 21.349316976993578,
+          "otps": 11.616296683741659
+        },
+        {
+          "task_id": "HumanEval/14",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\ndef all_prefixes(string: str) -> List[str]:\n    \"\"\" Return list of all prefixes from shortest to longest of the input string\n    >>> all_prefixes('abc')\n    ['a', 'ab', 'abc']\n    \"\"\"\n    prefixes = [string[:i] for i in range(len(string))]\n    return prefixes\n\nif __name__ == '__main__':\n    import doctest\n    doctest.testmod()\n",
+          "raw_response": "from typing import List\n\ndef all_prefixes(string: str) -> List[str]:\n    \"\"\" Return list of all prefixes from shortest to longest of the input string\n    >>> all_prefixes('abc')\n    ['a', 'ab', 'abc']\n    \"\"\"\n    prefixes = [string[:i] for i in range(len(string))]\n    return prefixes\n\nif __name__ == '__main__':\n    import doctest\n    doctest.testmod()",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 90,
+            "total_tokens": 182,
+            "completion_tokens": 92,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 10.854343873012112,
+          "otps": 8.475869299547972
+        },
+        {
+          "task_id": "HumanEval/15",
+          "sample_index": 0,
+          "completion": "\ndef string_sequence(n: int) -> str:\n    \"\"\" Return a string containing space-delimited numbers starting from 0 upto n inclusive.\n    >>> string_sequence(0)\n    '0'\n    >>> string_sequence(5)\n    '0 1 2 3 4 5'\n    \"\"\"\n    return ' '.join(str(i) for i in range(n+1))\n",
+          "raw_response": "def string_sequence(n: int) -> str:\n    \"\"\" Return a string containing space-delimited numbers starting from 0 upto n inclusive.\n    >>> string_sequence(0)\n    '0'\n    >>> string_sequence(5)\n    '0 1 2 3 4 5'\n    \"\"\"\n    return ' '.join(str(i) for i in range(n+1))",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 99,
+            "total_tokens": 178,
+            "completion_tokens": 79,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 4.9764347419841215,
+          "otps": 15.874818840385805
+        }
+      ]
+    },
+    {
+      "concurrency": 8,
+      "total_tokens": 2744,
+      "wall_s": 68.24410539100063,
+      "aggregate_otps": 40.20860093744964,
+      "requests": [
+        {
+          "task_id": "HumanEval/0",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n    min_diff = float('inf')\n    for i in range(len(numbers)):\n        for j in range(i + 1, len(numbers)):\n            diff = abs(numbers[i] - numbers[j])\n            if diff < min_diff:\n                return True\n        min_diff = min(min_diff, abs(numbers[i] - numbers[i - 1]))\n    return False\n\n\n# Test cases\nprint(has_close_elements([1.0, 2.0, 3.0], 0.5))  # False\nprint(has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3))  # True\n",
+          "raw_response": "from typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n    min_diff = float('inf')\n    for i in range(len(numbers)):\n        for j in range(i + 1, len(numbers)):\n            diff = abs(numbers[i] - numbers[j])\n            if diff < min_diff:\n                return True\n        min_diff = min(min_diff, abs(numbers[i] - numbers[i - 1]))\n    return False\n\n\n# Test cases\nprint(has_close_elements([1.0, 2.0, 3.0], 0.5))  # False\nprint(has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3))  # True",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 155,
+            "total_tokens": 422,
+            "completion_tokens": 267,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 43.175403333996655,
+          "otps": 6.18407656633892
+        },
+        {
+          "task_id": "HumanEval/1",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    stack = []\n    result = []\n    group = ''\n    for char in paren_string:\n        if char == ' ':\n            if group:\n                stack.append(group)\n                group = ''\n        else:\n            group += char\n            if char == ')':\n                stack.append(group)\n                group = ''\n    if group:\n        stack.append(group)\n    for i in range(len(stack)):\n        if i % 2 == 0:\n            result.append(''.join(stack[i]))\n    return result\n\nprint(separate_paren_groups('( ) (( )) (( )( ))')) # ['()', '(())', '(()())']\n",
+          "raw_response": "from typing import List\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    stack = []\n    result = []\n    group = ''\n    for char in paren_string:\n        if char == ' ':\n            if group:\n                stack.append(group)\n                group = ''\n        else:\n            group += char\n            if char == ')':\n                stack.append(group)\n                group = ''\n    if group:\n        stack.append(group)\n    for i in range(len(stack)):\n        if i % 2 == 0:\n            result.append(''.join(stack[i]))\n    return result\n\nprint(separate_paren_groups('( ) (( )) (( )( ))')) # ['()', '(())', '(()())']",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 146,
+            "total_tokens": 292,
+            "completion_tokens": 146,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 37.77733817399712,
+          "otps": 3.864750854799363
+        },
+        {
+          "task_id": "HumanEval/2",
+          "sample_index": 0,
+          "completion": "\ndef truncate_number(number: float) -> float:\n    \"\"\" Given a positive floating point number, it can be decomposed into\n    and integer part (largest integer smaller than given number) and decimals\n    (leftover part always smaller than 1).\n\n    Return the decimal part of the number.\n    >>> truncate_number(3.5)\n    0.5\n    \"\"\"\n    integer_part = int(number)\n    decimal_part = number - integer_part\n    return decimal_part\n\n# Test the function\nprint(truncate_number(3.5))  # Output: 0.5\n",
+          "raw_response": "def truncate_number(number: float) -> float:\n    \"\"\" Given a positive floating point number, it can be decomposed into\n    and integer part (largest integer smaller than given number) and decimals\n    (leftover part always smaller than 1).\n\n    Return the decimal part of the number.\n    >>> truncate_number(3.5)\n    0.5\n    \"\"\"\n    integer_part = int(number)\n    decimal_part = number - integer_part\n    return decimal_part\n\n# Test the function\nprint(truncate_number(3.5))  # Output: 0.5",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 116,
+            "total_tokens": 239,
+            "completion_tokens": 123,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 19.081678051006747,
+          "otps": 6.445973968914675
+        },
+        {
+          "task_id": "HumanEval/3",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\n\ndef below_zero(operations: List[int]) -> bool:\n    balance = 0\n    for op in operations:\n        balance += op\n        if balance < 0:\n            return True\n    return False\n\n\nprint(below_zero([1, 2, 3]))  # False\nprint(below_zero([1, 2, -4, 5]))  # True\nprint(below_zero([1, 2, -4, 0, 1]))  # False\nprint(below_zero([1, 2, -4, 0, -1]))  # True\nprint(below_zero([1, 2, -4, 0, -1, 2]))  # False\nprint(below_zero([]))  # False\n",
+          "raw_response": "from typing import List\n\n\ndef below_zero(operations: List[int]) -> bool:\n    balance = 0\n    for op in operations:\n        balance += op\n        if balance < 0:\n            return True\n    return False\n\n\nprint(below_zero([1, 2, 3]))  # False\nprint(below_zero([1, 2, -4, 5]))  # True\nprint(below_zero([1, 2, -4, 0, 1]))  # False\nprint(below_zero([1, 2, -4, 0, -1]))  # True\nprint(below_zero([1, 2, -4, 0, -1, 2]))  # False\nprint(below_zero([]))  # False",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 150,
+            "total_tokens": 318,
+            "completion_tokens": 168,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 29.117655004985863,
+          "otps": 5.7696953951557255
+        },
+        {
+          "task_id": "HumanEval/4",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    \"\"\" For a given list of input numbers, calculate Mean Absolute Deviation\n    around the mean of this dataset.\n    Mean Absolute Deviation is the average absolute difference between each\n    element and a centerpoint (mean in this case):\n    MAD = average | x - x_mean |\n    >>> mean_absolute_deviation([1.0, 2.0, 3.0, 4.0])\n    1.0\n    \"\"\"\n    if not numbers:\n        return 0.0\n    mean = sum(numbers) / len(numbers)\n    return sum(abs(n - mean) for n in numbers) / len(numbers)\n\n# Test the function\nprint(mean_absolute_deviation([1.0, 2.0, 3.0, 4.0]))  # Output: 1.0\n",
+          "raw_response": "from typing import List\n\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    \"\"\" For a given list of input numbers, calculate Mean Absolute Deviation\n    around the mean of this dataset.\n    Mean Absolute Deviation is the average absolute difference between each\n    element and a centerpoint (mean in this case):\n    MAD = average | x - x_mean |\n    >>> mean_absolute_deviation([1.0, 2.0, 3.0, 4.0])\n    1.0\n    \"\"\"\n    if not numbers:\n        return 0.0\n    mean = sum(numbers) / len(numbers)\n    return sum(abs(n - mean) for n in numbers) / len(numbers)\n\n# Test the function\nprint(mean_absolute_deviation([1.0, 2.0, 3.0, 4.0]))  # Output: 1.0",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 148,
+            "total_tokens": 337,
+            "completion_tokens": 189,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 28.807108227018034,
+          "otps": 6.560880686480634
+        },
+        {
+          "task_id": "HumanEval/5",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Insert a number 'delimeter' between every two consecutive elements of input list `numbers'\n    >>> intersperse([], 4)\n    []\n    >>> intersperse([1, 2, 3], 4)\n    [1, 4, 2, 4, 3]\n    \"\"\"\n    result = []\n    for i, num in enumerate(numbers):\n        result.append(num)\n        if i < len(numbers) - 1:\n            result.append(delimeter)\n    return result\n\nprint(intersperse([], 4))  # []\nprint(intersperse([1, 2, 3], 4))  # [1, 4, 2, 4, 3]\n",
+          "raw_response": "from typing import List\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Insert a number 'delimeter' between every two consecutive elements of input list `numbers'\n    >>> intersperse([], 4)\n    []\n    >>> intersperse([1, 2, 3], 4)\n    [1, 4, 2, 4, 3]\n    \"\"\"\n    result = []\n    for i, num in enumerate(numbers):\n        result.append(num)\n        if i < len(numbers) - 1:\n            result.append(delimeter)\n    return result\n\nprint(intersperse([], 4))  # []\nprint(intersperse([1, 2, 3], 4))  # [1, 4, 2, 4, 3]",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 123,
+            "total_tokens": 293,
+            "completion_tokens": 170,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 28.174865193024743,
+          "otps": 6.03374670421092
+        },
+        {
+          "task_id": "HumanEval/6",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    paren_string = paren_string.replace(' ', '')  # Remove spaces\n    stack = []\n    result = []\n    for char in paren_string:\n        if char == '(':\n            stack.append(char)\n        elif char == ')':\n            if stack and stack[-1] == '(':\n                result.append(len(stack))\n                stack.pop()\n            else:\n                stack.append(char)\n    return result\n\n# Test the function\nprint(parse_nested_parens('(()()) ((())) () ((())()())'))  # Output: [2, 3, 1, 3]\n",
+          "raw_response": "from typing import List\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    paren_string = paren_string.replace(' ', '')  # Remove spaces\n    stack = []\n    result = []\n    for char in paren_string:\n        if char == '(':\n            stack.append(char)\n        elif char == ')':\n            if stack and stack[-1] == '(':\n                result.append(len(stack))\n                stack.pop()\n            else:\n                stack.append(char)\n    return result\n\n# Test the function\nprint(parse_nested_parens('(()()) ((())) () ((())()())'))  # Output: [2, 3, 1, 3]",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 143,
+            "total_tokens": 282,
+            "completion_tokens": 139,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 35.26694585400401,
+          "otps": 3.941367664084775
+        },
+        {
+          "task_id": "HumanEval/7",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that contain given substring\n    >>> filter_by_substring([], 'a')\n    []\n    >>> filter_by_substring(['abc', 'bacd', 'cde', 'array'], 'a')\n    ['abc', 'bacd', 'array']\n    \"\"\"\n    return [string for string in strings if substring in string]\n",
+          "raw_response": "from typing import List\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that contain given substring\n    >>> filter_by_substring([], 'a')\n    []\n    >>> filter_by_substring(['abc', 'bacd', 'cde', 'array'], 'a')\n    ['abc', 'bacd', 'array']\n    \"\"\"\n    return [string for string in strings if substring in string]",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 124,
+            "total_tokens": 225,
+            "completion_tokens": 101,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 13.156331498990767,
+          "otps": 7.676912063803485
+        },
+        {
+          "task_id": "HumanEval/8",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List, Tuple\n\n\ndef sum_product(numbers: List[int]) -> Tuple[int, int]:\n    \"\"\" For a given list of integers, return a tuple consisting of a sum and a product of all the integers in a list.\n    Empty sum should be equal to 0 and empty product should be equal to 1.\n    >>> sum_product([])\n    (0, 1)\n    >>> sum_product([1, 2, 3, 4])\n    (10, 24)\n    \"\"\"\n    if not numbers:\n        return (0, 1)\n    else:\n        return (sum(numbers), 1) if numbers[0] != 0 else (sum(numbers[1:]), numbers[0] * numbers[1])\n\n# Test cases\nprint(sum_product([]))  # Expected output: (0, 1)\nprint(sum_product([1, 2, 3, 4]))  # Expected output: (10, 24)\n",
+          "raw_response": "from typing import List, Tuple\n\n\ndef sum_product(numbers: List[int]) -> Tuple[int, int]:\n    \"\"\" For a given list of integers, return a tuple consisting of a sum and a product of all the integers in a list.\n    Empty sum should be equal to 0 and empty product should be equal to 1.\n    >>> sum_product([])\n    (0, 1)\n    >>> sum_product([1, 2, 3, 4])\n    (10, 24)\n    \"\"\"\n    if not numbers:\n        return (0, 1)\n    else:\n        return (sum(numbers), 1) if numbers[0] != 0 else (sum(numbers[1:]), numbers[0] * numbers[1])\n\n# Test cases\nprint(sum_product([]))  # Expected output: (0, 1)\nprint(sum_product([1, 2, 3, 4]))  # Expected output: (10, 24)",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 143,
+            "total_tokens": 348,
+            "completion_tokens": 205,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 30.59550854601548,
+          "otps": 6.700329876579143
+        },
+        {
+          "task_id": "HumanEval/9",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List, Tuple\n\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    \"\"\" From a given list of integers, generate a list of rolling maximum element found until given moment\n    in the sequence.\n    >>> rolling_max([1, 2, 3, 2, 3, 4, 2])\n    [1, 2, 3, 3, 3, 4, 4]\n    \"\"\"\n    result = [numbers[0]]\n    max_so_far = numbers[0]\n    \n    for i in range(1, len(numbers)):\n        if numbers[i] > max_so_far:\n            max_so_far = numbers[i]\n        result.append(max_so_far)\n    \n    return result\n\nprint(rolling_max([1, 2, 3, 2, 3, 4, 2]))  # Output: [1, 2, 3, 3, 3, 4, 4]\n",
+          "raw_response": "from typing import List, Tuple\n\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    \"\"\" From a given list of integers, generate a list of rolling maximum element found until given moment\n    in the sequence.\n    >>> rolling_max([1, 2, 3, 2, 3, 4, 2])\n    [1, 2, 3, 3, 3, 4, 4]\n    \"\"\"\n    result = [numbers[0]]\n    max_so_far = numbers[0]\n    \n    for i in range(1, len(numbers)):\n        if numbers[i] > max_so_far:\n            max_so_far = numbers[i]\n        result.append(max_so_far)\n    \n    return result\n\nprint(rolling_max([1, 2, 3, 2, 3, 4, 2]))  # Output: [1, 2, 3, 3, 3, 4, 4]",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 131,
+            "total_tokens": 335,
+            "completion_tokens": 204,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 33.00342194698169,
+          "otps": 6.181177222401834
+        },
+        {
+          "task_id": "HumanEval/10",
+          "sample_index": 0,
+          "completion": "\ndef is_palindrome(string: str) -> bool:\n    \"\"\" Test if given string is a palindrome \"\"\"\n    return string == string[::-1]\n\ndef make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    >>> make_palindrome('')\n    ''\n    >>> make_palindrome('cat')\n    'catac'\n    >>> make_palindrome('cata')\n    'catac'\n    \"\"\"\n    # If the string is a palindrome, return it as is\n    if is_palindrome(string):\n        return string\n\n    # Find the longest postfix of the string that is a palindrome\n    for i in range(len(string)):\n        if is_palindrome(string[i:]):\n            # Reverse the prefix before the palindromic suffix\n            reversed_prefix = string[:i][::-1]\n            # Append the reversed prefix to the end of the string\n            return string + reversed_prefix\n    return string + string[::-1]  # If no palindrome is found, make a new string from scratch\n",
+          "raw_response": "```python\ndef is_palindrome(string: str) -> bool:\n    \"\"\" Test if given string is a palindrome \"\"\"\n    return string == string[::-1]\n\ndef make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    >>> make_palindrome('')\n    ''\n    >>> make_palindrome('cat')\n    'catac'\n    >>> make_palindrome('cata')\n    'catac'\n    \"\"\"\n    # If the string is a palindrome, return it as is\n    if is_palindrome(string):\n        return string\n\n    # Find the longest postfix of the string that is a palindrome\n    for i in range(len(string)):\n        if is_palindrome(string[i:]):\n            # Reverse the prefix before the palindromic suffix\n            reversed_prefix = string[:i][::-1]\n            # Append the reversed prefix to the end of the string\n            return string + reversed_prefix\n    return string + string[::-1]  # If no palindrome is found, make a new string from scratch\n```",
+          "extraction": "entry_point_block",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 173,
+            "total_tokens": 437,
+            "completion_tokens": 264,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 35.76095324099879,
+          "otps": 7.3823535469220225
+        },
+        {
+          "task_id": "HumanEval/11",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\n\ndef string_xor(a: str, b: str) -> str:\n    \"\"\" Input are two strings a and b consisting only of 1s and 0s.\n    Perform binary XOR on these inputs and return result also as a string.\n    >>> string_xor('010', '110')\n    '100'\n    \"\"\"\n    result = \"\"\n    for i in range(len(a)):\n        if a[i] == b[i]:\n            result += '0'\n        else:\n            result += '1'\n    return result\n\nprint(string_xor('010', '110'))  # Output: '100'\n",
+          "raw_response": "from typing import List\n\n\ndef string_xor(a: str, b: str) -> str:\n    \"\"\" Input are two strings a and b consisting only of 1s and 0s.\n    Perform binary XOR on these inputs and return result also as a string.\n    >>> string_xor('010', '110')\n    '100'\n    \"\"\"\n    result = \"\"\n    for i in range(len(a)):\n        if a[i] == b[i]:\n            result += '0'\n        else:\n            result += '1'\n    return result\n\nprint(string_xor('010', '110'))  # Output: '100'",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 113,
+            "total_tokens": 253,
+            "completion_tokens": 140,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 22.583920684002806,
+          "otps": 6.199100765491451
+        },
+        {
+          "task_id": "HumanEval/12",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List, Optional\n\n\ndef longest(strings: List[str]) -> Optional[str]:\n    \"\"\" Out of list of strings, return the longest one. Return the first one in case of multiple\n    strings of the same length. Return None in case the input list is empty.\n    >>> longest([])\n\n    >>> longest(['a', 'b', 'c'])\n    'a'\n    >>> longest(['a', 'bb', 'ccc'])\n    'ccc'\n    \"\"\"\n    if not strings:  # If the list is empty\n        return None\n\n    longest_string = strings[0]\n    for string in strings[1:]:\n        if len(string) > len(longest_string):\n            longest_string = string\n\n    return longest_string\n\n# Test cases\nprint(longest([]))  # Expected output: None\nprint(longest(['a', 'b', 'c']))  # Expected output: 'a'\nprint(longest(['a', 'bb', 'ccc']))  # Expected output: 'ccc'\n",
+          "raw_response": "from typing import List, Optional\n\n\ndef longest(strings: List[str]) -> Optional[str]:\n    \"\"\" Out of list of strings, return the longest one. Return the first one in case of multiple\n    strings of the same length. Return None in case the input list is empty.\n    >>> longest([])\n\n    >>> longest(['a', 'b', 'c'])\n    'a'\n    >>> longest(['a', 'bb', 'ccc'])\n    'ccc'\n    \"\"\"\n    if not strings:  # If the list is empty\n        return None\n\n    longest_string = strings[0]\n    for string in strings[1:]:\n        if len(string) > len(longest_string):\n            longest_string = string\n\n    return longest_string\n\n# Test cases\nprint(longest([]))  # Expected output: None\nprint(longest(['a', 'b', 'c']))  # Expected output: 'a'\nprint(longest(['a', 'bb', 'ccc']))  # Expected output: 'ccc'",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 133,
+            "total_tokens": 341,
+            "completion_tokens": 208,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 30.897155853977893,
+          "otps": 6.732011224043483
+        },
+        {
+          "task_id": "HumanEval/13",
+          "sample_index": 0,
+          "completion": "\ndef greatest_common_divisor(a: int, b: int) -> int:\n    \"\"\" Return a greatest common divisor of two integers a and b\n    \"\"\"\n    while a != b:\n        if a > b:\n            a = a - b\n        else:\n            b = b - a\n    return a + b\n",
+          "raw_response": "Here is the Python code that defines the function `greatest_common_divisor` with two parameters `a` and `b` and returns an integer, which is the greatest common divisor of `a` and `b`:\n\n```python\ndef greatest_common_divisor(a: int, b: int) -> int:\n    \"\"\" Return a greatest common divisor of two integers a and b\n    \"\"\"\n    while a != b:\n        if a > b:\n            a = a - b\n        else:\n            b = b - a\n    return a + b\n```\n\nThis function uses the Euclidean algorithm to find the greatest common divisor of `a` and `b`. It repeatedly subtracts the smaller number from the larger one until `a` and `b` are equal, at which point they have a common divisor and the remainder of the division is returned as the GCD.\n\nYou can test the function with the following code:\n\n```python\nprint(greatest_common_divisor(3, 5))  # Output: 1\nprint(greatest_common_divisor(25, 15))  # Output: 5\n```\n\nThe output matches the expected results from the prompt.",
+          "extraction": "entry_point_block",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 103,
+            "total_tokens": 351,
+            "completion_tokens": 248,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 32.72541414498119,
+          "otps": 7.5782081443279035
+        },
+        {
+          "task_id": "HumanEval/14",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\ndef all_prefixes(string: str) -> List[str]:\n    \"\"\" Return list of all prefixes from shortest to longest of the input string\n    >>> all_prefixes('abc')\n    ['a', 'ab', 'abc']\n    \"\"\"\n    return [string[i: j] for i in range(len(string)) for j in range(i + 1, len(string) + 1)] \n\nprint(all_prefixes('abc'))\n",
+          "raw_response": "from typing import List\n\ndef all_prefixes(string: str) -> List[str]:\n    \"\"\" Return list of all prefixes from shortest to longest of the input string\n    >>> all_prefixes('abc')\n    ['a', 'ab', 'abc']\n    \"\"\"\n    return [string[i: j] for i in range(len(string)) for j in range(i + 1, len(string) + 1)] \n\nprint(all_prefixes('abc'))",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 90,
+            "total_tokens": 183,
+            "completion_tokens": 93,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 15.782165594020626,
+          "otps": 5.892727423620167
+        },
+        {
+          "task_id": "HumanEval/15",
+          "sample_index": 0,
+          "completion": "\ndef string_sequence(n: int) -> str:\n    \"\"\" Return a string containing space-delimited numbers starting from 0 upto n inclusive.\n    >>> string_sequence(0)\n    '0'\n    >>> string_sequence(5)\n    '0 1 2 3 4 5'\n    \"\"\"\n    return ' '.join(str(i) for i in range(n+1))\n",
+          "raw_response": "def string_sequence(n: int) -> str:\n    \"\"\" Return a string containing space-delimited numbers starting from 0 upto n inclusive.\n    >>> string_sequence(0)\n    '0'\n    >>> string_sequence(5)\n    '0 1 2 3 4 5'\n    \"\"\"\n    return ' '.join(str(i) for i in range(n+1))",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 99,
+            "total_tokens": 178,
+            "completion_tokens": 79,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 9.354010885988828,
+          "otps": 8.445574947783353
+        }
+      ]
+    },
+    {
+      "concurrency": 16,
+      "total_tokens": 2676,
+      "wall_s": 82.01190101497923,
+      "aggregate_otps": 32.629410693836206,
+      "requests": [
+        {
+          "task_id": "HumanEval/0",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n    min_diff = float('inf')\n    for i in range(len(numbers)):\n        for j in range(i + 1, len(numbers)):\n            diff = abs(numbers[i] - numbers[j])\n            if diff < min_diff:\n                return True\n        min_diff = min(diff for diff in [abs(numbers[i] - x) for x in numbers[i+1:]])\n\n    return False\n\n# Test cases\nprint(has_close_elements([1.0, 2.0, 3.0], 0.5))  # should return False\nprint(has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3))  # should return True\n",
+          "raw_response": "from typing import List\n\n\ndef has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\" Check if in given list of numbers, are any two numbers closer to each other than\n    given threshold.\n    >>> has_close_elements([1.0, 2.0, 3.0], 0.5)\n    False\n    >>> has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3)\n    True\n    \"\"\"\n    min_diff = float('inf')\n    for i in range(len(numbers)):\n        for j in range(i + 1, len(numbers)):\n            diff = abs(numbers[i] - numbers[j])\n            if diff < min_diff:\n                return True\n        min_diff = min(diff for diff in [abs(numbers[i] - x) for x in numbers[i+1:]])\n\n    return False\n\n# Test cases\nprint(has_close_elements([1.0, 2.0, 3.0], 0.5))  # should return False\nprint(has_close_elements([1.0, 2.8, 3.0, 4.0, 5.0, 2.0], 0.3))  # should return True",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 155,
+            "total_tokens": 433,
+            "completion_tokens": 278,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 78.27111466100905,
+          "otps": 3.5517572632511185
+        },
+        {
+          "task_id": "HumanEval/1",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    stack = []\n    result = []\n    group = ''\n    for char in paren_string:\n        if char == ' ':\n            if group:\n                stack.append(group)\n                group = ''\n        else:\n            group += char\n            if char == '(':\n                if stack:\n                    result.append(group)\n                    group = ''\n                stack.append(char)\n            elif char == ')':\n                if stack:\n                    stack.pop()\n                else:\n                    group = ''\n    if group:\n        result.append(group)\n    return result\n\nprint(separate_paren_groups('( ) (( )) (( )( ))'))  # ['()', '(())', '(()())']\n",
+          "raw_response": "from typing import List\n\ndef separate_paren_groups(paren_string: str) -> List[str]:\n    stack = []\n    result = []\n    group = ''\n    for char in paren_string:\n        if char == ' ':\n            if group:\n                stack.append(group)\n                group = ''\n        else:\n            group += char\n            if char == '(':\n                if stack:\n                    result.append(group)\n                    group = ''\n                stack.append(char)\n            elif char == ')':\n                if stack:\n                    stack.pop()\n                else:\n                    group = ''\n    if group:\n        result.append(group)\n    return result\n\nprint(separate_paren_groups('( ) (( )) (( )( ))'))  # ['()', '(())', '(()())']",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 146,
+            "total_tokens": 296,
+            "completion_tokens": 150,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 71.50032692900277,
+          "otps": 2.097892505427906
+        },
+        {
+          "task_id": "HumanEval/2",
+          "sample_index": 0,
+          "completion": "\ndef truncate_number(number: float) -> float:\n    \"\"\" Given a positive floating point number, it can be decomposed into\n    and integer part (largest integer smaller than given number) and decimals\n    (leftover part always smaller than 1).\n\n    Return the decimal part of the number.\n    >>> truncate_number(3.5)\n    0.5\n    \"\"\"\n    integer_part = int(number)\n    decimal_part = number - integer_part\n    return decimal_part\n\n# Test the function\nprint(truncate_number(3.5))  # Output: 0.5\n",
+          "raw_response": "def truncate_number(number: float) -> float:\n    \"\"\" Given a positive floating point number, it can be decomposed into\n    and integer part (largest integer smaller than given number) and decimals\n    (leftover part always smaller than 1).\n\n    Return the decimal part of the number.\n    >>> truncate_number(3.5)\n    0.5\n    \"\"\"\n    integer_part = int(number)\n    decimal_part = number - integer_part\n    return decimal_part\n\n# Test the function\nprint(truncate_number(3.5))  # Output: 0.5",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 116,
+            "total_tokens": 239,
+            "completion_tokens": 123,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 48.581498265004484,
+          "otps": 2.531828049621982
+        },
+        {
+          "task_id": "HumanEval/3",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\n\ndef below_zero(operations: List[int]) -> bool:\n    balance = 0\n    for op in operations:\n        balance += op\n        if balance < 0:\n            return True\n    return False\n\n\nprint(below_zero([1, 2, 3]))  # False\nprint(below_zero([1, 2, -4, 5]))  # True\nprint(below_zero([1, 2, -4, 0, 1]))  # False\nprint(below_zero([1, 2, -4, 0, 1, 2]))  # True\nprint(below_zero([1, 2, -4, 0, 1, 2, -3]))  # False\nprint(below_zero([1, 2, -4, 0, 1, 2, -3, 4]))  # False\nprint(below_zero([]))  # False\n",
+          "raw_response": "from typing import List\n\n\ndef below_zero(operations: List[int]) -> bool:\n    balance = 0\n    for op in operations:\n        balance += op\n        if balance < 0:\n            return True\n    return False\n\n\nprint(below_zero([1, 2, 3]))  # False\nprint(below_zero([1, 2, -4, 5]))  # True\nprint(below_zero([1, 2, -4, 0, 1]))  # False\nprint(below_zero([1, 2, -4, 0, 1, 2]))  # True\nprint(below_zero([1, 2, -4, 0, 1, 2, -3]))  # False\nprint(below_zero([1, 2, -4, 0, 1, 2, -3, 4]))  # False\nprint(below_zero([]))  # False",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 150,
+            "total_tokens": 356,
+            "completion_tokens": 206,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 67.19238735898398,
+          "otps": 3.065823497227721
+        },
+        {
+          "task_id": "HumanEval/4",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    \"\"\" For a given list of input numbers, calculate Mean Absolute Deviation\n    around the mean of this dataset.\n    Mean Absolute Deviation is the average absolute difference between each\n    element and a centerpoint (mean in this case):\n    MAD = average | x - x_mean |\n    >>> mean_absolute_deviation([1.0, 2.0, 3.0, 4.0])\n    1.0\n    \"\"\"\n    if not numbers:\n        return 0.0\n    mean = sum(numbers) / len(numbers)\n    return sum(abs(n - mean) for n in numbers) / len(numbers)\n\n# Test the function\nprint(mean_absolute_deviation([1.0, 2.0, 3.0, 4.0]))  # Output: 1.0\n",
+          "raw_response": "from typing import List\n\n\ndef mean_absolute_deviation(numbers: List[float]) -> float:\n    \"\"\" For a given list of input numbers, calculate Mean Absolute Deviation\n    around the mean of this dataset.\n    Mean Absolute Deviation is the average absolute difference between each\n    element and a centerpoint (mean in this case):\n    MAD = average | x - x_mean |\n    >>> mean_absolute_deviation([1.0, 2.0, 3.0, 4.0])\n    1.0\n    \"\"\"\n    if not numbers:\n        return 0.0\n    mean = sum(numbers) / len(numbers)\n    return sum(abs(n - mean) for n in numbers) / len(numbers)\n\n# Test the function\nprint(mean_absolute_deviation([1.0, 2.0, 3.0, 4.0]))  # Output: 1.0",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 148,
+            "total_tokens": 337,
+            "completion_tokens": 189,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 61.4052452580072,
+          "otps": 3.0779129568797634
+        },
+        {
+          "task_id": "HumanEval/5",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Insert a number 'delimeter' between every two consecutive elements of input list `numbers'\n    >>> intersperse([], 4)\n    []\n    >>> intersperse([1, 2, 3], 4)\n    [1, 4, 2, 4, 3]\n    \"\"\"\n    result = []\n    for i, num in enumerate(numbers):\n        result.append(num)\n        if i < len(numbers) - 1:\n            result.append(delimeter)\n    return result\n\nprint(intersperse([], 4))  # []\nprint(intersperse([1, 2, 3], 4))  # [1, 4, 2, 4, 3]\n",
+          "raw_response": "from typing import List\n\ndef intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\" Insert a number 'delimeter' between every two consecutive elements of input list `numbers'\n    >>> intersperse([], 4)\n    []\n    >>> intersperse([1, 2, 3], 4)\n    [1, 4, 2, 4, 3]\n    \"\"\"\n    result = []\n    for i, num in enumerate(numbers):\n        result.append(num)\n        if i < len(numbers) - 1:\n            result.append(delimeter)\n    return result\n\nprint(intersperse([], 4))  # []\nprint(intersperse([1, 2, 3], 4))  # [1, 4, 2, 4, 3]",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 123,
+            "total_tokens": 293,
+            "completion_tokens": 170,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 60.590014018001966,
+          "otps": 2.8057428729013187
+        },
+        {
+          "task_id": "HumanEval/6",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    paren_string = paren_string.replace(' ', '')  # Remove spaces\n    stack = []\n    result = []\n    for char in paren_string:\n        if char == '(':\n            stack.append(char)\n        elif char == ')':\n            if stack and stack[-1] == '(':\n                result.append(len(stack))\n                stack.pop()\n            else:\n                stack.append(char)\n    return result\n\n# Test the function\nprint(parse_nested_parens('(()()) ((())) () ((())()())'))  # Output: [2, 3, 1, 3]\n",
+          "raw_response": "from typing import List\n\ndef parse_nested_parens(paren_string: str) -> List[int]:\n    paren_string = paren_string.replace(' ', '')  # Remove spaces\n    stack = []\n    result = []\n    for char in paren_string:\n        if char == '(':\n            stack.append(char)\n        elif char == ')':\n            if stack and stack[-1] == '(':\n                result.append(len(stack))\n                stack.pop()\n            else:\n                stack.append(char)\n    return result\n\n# Test the function\nprint(parse_nested_parens('(()()) ((())) () ((())()())'))  # Output: [2, 3, 1, 3]",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 143,
+            "total_tokens": 282,
+            "completion_tokens": 139,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 68.65699674098869,
+          "otps": 2.024556951192945
+        },
+        {
+          "task_id": "HumanEval/7",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that contain given substring\n    >>> filter_by_substring([], 'a')\n    []\n    >>> filter_by_substring(['abc', 'bacd', 'cde', 'array'], 'a')\n    ['abc', 'bacd', 'array']\n    \"\"\"\n    return [string for string in strings if substring in string]\n",
+          "raw_response": "from typing import List\n\ndef filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that contain given substring\n    >>> filter_by_substring([], 'a')\n    []\n    >>> filter_by_substring(['abc', 'bacd', 'cde', 'array'], 'a')\n    ['abc', 'bacd', 'array']\n    \"\"\"\n    return [string for string in strings if substring in string]",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 124,
+            "total_tokens": 225,
+            "completion_tokens": 101,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 40.17684017398278,
+          "otps": 2.5138860986236624
+        },
+        {
+          "task_id": "HumanEval/8",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List, Tuple\n\n\ndef sum_product(numbers: List[int]) -> Tuple[int, int]:\n    if not numbers:\n        return (0, 1)\n    else:\n        return (sum(numbers), 1) if all(isinstance(n, int) for n in numbers) else (0, 1)  # Return 0 for empty list and 1 for non-integer elements in the list\n",
+          "raw_response": "from typing import List, Tuple\n\n\ndef sum_product(numbers: List[int]) -> Tuple[int, int]:\n    if not numbers:\n        return (0, 1)\n    else:\n        return (sum(numbers), 1) if all(isinstance(n, int) for n in numbers) else (0, 1)  # Return 0 for empty list and 1 for non-integer elements in the list",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 143,
+            "total_tokens": 228,
+            "completion_tokens": 85,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 51.17957219501841,
+          "otps": 1.6608188844586222
+        },
+        {
+          "task_id": "HumanEval/9",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List, Tuple\n\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    \"\"\" From a given list of integers, generate a list of rolling maximum element found until given moment\n    in the sequence.\n    >>> rolling_max([1, 2, 3, 2, 3, 4, 2])\n    [1, 2, 3, 3, 3, 4, 4]\n    \"\"\"\n    result = [numbers[0]]\n    max_so_far = numbers[0]\n    \n    for i in range(1, len(numbers)):\n        if numbers[i] > max_so_far:\n            max_so_far = numbers[i]\n        result.append(max_so_far)\n    \n    return result\n\nprint(rolling_max([1, 2, 3, 2, 3, 4, 2]))  # Output: [1, 2, 3, 3, 3, 4, 4]\n",
+          "raw_response": "from typing import List, Tuple\n\n\ndef rolling_max(numbers: List[int]) -> List[int]:\n    \"\"\" From a given list of integers, generate a list of rolling maximum element found until given moment\n    in the sequence.\n    >>> rolling_max([1, 2, 3, 2, 3, 4, 2])\n    [1, 2, 3, 3, 3, 4, 4]\n    \"\"\"\n    result = [numbers[0]]\n    max_so_far = numbers[0]\n    \n    for i in range(1, len(numbers)):\n        if numbers[i] > max_so_far:\n            max_so_far = numbers[i]\n        result.append(max_so_far)\n    \n    return result\n\nprint(rolling_max([1, 2, 3, 2, 3, 4, 2]))  # Output: [1, 2, 3, 3, 3, 4, 4]",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 131,
+            "total_tokens": 335,
+            "completion_tokens": 204,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 67.56798137599253,
+          "otps": 3.0191815094313728
+        },
+        {
+          "task_id": "HumanEval/10",
+          "sample_index": 0,
+          "completion": "\ndef is_palindrome(string: str) -> bool:\n    \"\"\" Test if given string is a palindrome \"\"\"\n    return string == string[::-1]\n\ndef make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    >>> make_palindrome('')\n    ''\n    >>> make_palindrome('cat')\n    'catac'\n    >>> make_palindrome('cata')\n    'catac'\n    \"\"\"\n    # If the string is a palindrome, return it as is\n    if is_palindrome(string):\n        return string\n\n    # Find the longest postfix of the string that is a palindrome\n    for i in range(len(string)):\n        if is_palindrome(string[i:]):\n            # Reverse the prefix before the palindromic suffix\n            reversed_prefix = string[:i][::-1]\n            # Append the reversed prefix to the end of the string\n            return string + reversed_prefix\n    return string + string[::-1]  # If no palindrome is found, make a new string from scratch\n",
+          "raw_response": "```python\ndef is_palindrome(string: str) -> bool:\n    \"\"\" Test if given string is a palindrome \"\"\"\n    return string == string[::-1]\n\ndef make_palindrome(string: str) -> str:\n    \"\"\" Find the shortest palindrome that begins with a supplied string.\n    Algorithm idea is simple:\n    - Find the longest postfix of supplied string that is a palindrome.\n    - Append to the end of the string reverse of a string prefix that comes before the palindromic suffix.\n    >>> make_palindrome('')\n    ''\n    >>> make_palindrome('cat')\n    'catac'\n    >>> make_palindrome('cata')\n    'catac'\n    \"\"\"\n    # If the string is a palindrome, return it as is\n    if is_palindrome(string):\n        return string\n\n    # Find the longest postfix of the string that is a palindrome\n    for i in range(len(string)):\n        if is_palindrome(string[i:]):\n            # Reverse the prefix before the palindromic suffix\n            reversed_prefix = string[:i][::-1]\n            # Append the reversed prefix to the end of the string\n            return string + reversed_prefix\n    return string + string[::-1]  # If no palindrome is found, make a new string from scratch\n```",
+          "extraction": "entry_point_block",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 173,
+            "total_tokens": 437,
+            "completion_tokens": 264,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 78.08238411397906,
+          "otps": 3.3810443033428865
+        },
+        {
+          "task_id": "HumanEval/11",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\n\ndef string_xor(a: str, b: str) -> str:\n    \"\"\" Input are two strings a and b consisting only of 1s and 0s.\n    Perform binary XOR on these inputs and return result also as a string.\n    >>> string_xor('010', '110')\n    '100'\n    \"\"\"\n    result = \"\"\n    for i in range(len(a)):\n        if a[i] == b[i]:\n            result += '0'\n        else:\n            result += '1'\n    return result\n\nprint(string_xor('010', '110'))  # Output: '100'\n",
+          "raw_response": "from typing import List\n\n\ndef string_xor(a: str, b: str) -> str:\n    \"\"\" Input are two strings a and b consisting only of 1s and 0s.\n    Perform binary XOR on these inputs and return result also as a string.\n    >>> string_xor('010', '110')\n    '100'\n    \"\"\"\n    result = \"\"\n    for i in range(len(a)):\n        if a[i] == b[i]:\n            result += '0'\n        else:\n            result += '1'\n    return result\n\nprint(string_xor('010', '110'))  # Output: '100'",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 113,
+            "total_tokens": 253,
+            "completion_tokens": 140,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 55.065815751993796,
+          "otps": 2.542412167841733
+        },
+        {
+          "task_id": "HumanEval/12",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List, Optional\n\n\ndef longest(strings: List[str]) -> Optional[str]:\n    \"\"\" Out of list of strings, return the longest one. Return the first one in case of multiple\n    strings of the same length. Return None in case the input list is empty.\n    >>> longest([])\n\n    >>> longest(['a', 'b', 'c'])\n    'a'\n    >>> longest(['a', 'bb', 'ccc'])\n    'ccc'\n    \"\"\"\n    if not strings:  # If the list is empty\n        return None\n\n    longest_string = strings[0]\n    for string in strings[1:]:\n        if len(string) > len(longest_string):\n            longest_string = string\n\n    return longest_string\n\n# Test cases\nprint(longest([]))  # Expected output: None\nprint(longest(['a', 'b', 'c']))  # Expected output: 'a'\nprint(longest(['a', 'bb', 'ccc']))  # Expected output: 'ccc'\n",
+          "raw_response": "from typing import List, Optional\n\n\ndef longest(strings: List[str]) -> Optional[str]:\n    \"\"\" Out of list of strings, return the longest one. Return the first one in case of multiple\n    strings of the same length. Return None in case the input list is empty.\n    >>> longest([])\n\n    >>> longest(['a', 'b', 'c'])\n    'a'\n    >>> longest(['a', 'bb', 'ccc'])\n    'ccc'\n    \"\"\"\n    if not strings:  # If the list is empty\n        return None\n\n    longest_string = strings[0]\n    for string in strings[1:]:\n        if len(string) > len(longest_string):\n            longest_string = string\n\n    return longest_string\n\n# Test cases\nprint(longest([]))  # Expected output: None\nprint(longest(['a', 'b', 'c']))  # Expected output: 'a'\nprint(longest(['a', 'bb', 'ccc']))  # Expected output: 'ccc'",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 133,
+            "total_tokens": 341,
+            "completion_tokens": 208,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 71.00002931500785,
+          "otps": 2.929576255203508
+        },
+        {
+          "task_id": "HumanEval/13",
+          "sample_index": 0,
+          "completion": "\ndef greatest_common_divisor(a: int, b: int) -> int:\n    \"\"\" Return a greatest common divisor of two integers a and b\n    \"\"\"\n    while a != b:\n        if a > b:\n            a = a - b\n        else:\n            b = b - a\n    return a + b\n",
+          "raw_response": "Here is the Python code that defines the function `greatest_common_divisor` with two parameters `a` and `b` and returns an integer, which is the greatest common divisor of `a` and `b`:\n\n```python\ndef greatest_common_divisor(a: int, b: int) -> int:\n    \"\"\" Return a greatest common divisor of two integers a and b\n    \"\"\"\n    while a != b:\n        if a > b:\n            a = a - b\n        else:\n            b = b - a\n    return a + b\n```\n\nThis function uses the Euclidean algorithm to find the greatest common divisor of `a` and `b`. It repeatedly subtracts the smaller number from the larger one until `a` and `b` are equal, at which point they have a common divisor and the remainder of the division is returned as the GCD.\n\nYou can test the function with the following code:\n\n```python\nprint(greatest_common_divisor(3, 5))  # Output: 1\nprint(greatest_common_divisor(25, 15))  # Output: 5\n```\n\nThe output matches the expected results from the prompt.",
+          "extraction": "entry_point_block",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 103,
+            "total_tokens": 351,
+            "completion_tokens": 248,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 81.53946667700075,
+          "otps": 3.0414719412182714
+        },
+        {
+          "task_id": "HumanEval/14",
+          "sample_index": 0,
+          "completion": "\nfrom typing import List\n\ndef all_prefixes(string: str) -> List[str]:\n    \"\"\" Return list of all prefixes from shortest to longest of the input string\n    >>> all_prefixes('abc')\n    ['a', 'ab', 'abc']\n    \"\"\"\n    prefixes = [string[:i] for i in range(len(string))]\n    return prefixes\n\nif __name__ == '__main__':\n    import doctest\n    doctest.testmod()\n",
+          "raw_response": "from typing import List\n\ndef all_prefixes(string: str) -> List[str]:\n    \"\"\" Return list of all prefixes from shortest to longest of the input string\n    >>> all_prefixes('abc')\n    ['a', 'ab', 'abc']\n    \"\"\"\n    prefixes = [string[:i] for i in range(len(string))]\n    return prefixes\n\nif __name__ == '__main__':\n    import doctest\n    doctest.testmod()",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 90,
+            "total_tokens": 182,
+            "completion_tokens": 92,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 47.61344606700004,
+          "otps": 1.9322272929067283
+        },
+        {
+          "task_id": "HumanEval/15",
+          "sample_index": 0,
+          "completion": "\ndef string_sequence(n: int) -> str:\n    \"\"\" Return a string containing space-delimited numbers starting from 0 upto n inclusive.\n    >>> string_sequence(0)\n    '0'\n    >>> string_sequence(5)\n    '0 1 2 3 4 5'\n    \"\"\"\n    return ' '.join(str(i) for i in range(n+1))\n",
+          "raw_response": "def string_sequence(n: int) -> str:\n    \"\"\" Return a string containing space-delimited numbers starting from 0 upto n inclusive.\n    >>> string_sequence(0)\n    '0'\n    >>> string_sequence(5)\n    '0 1 2 3 4 5'\n    \"\"\"\n    return ' '.join(str(i) for i in range(n+1))",
+          "extraction": "plain_or_unclosed",
+          "finish_reason": "stop",
+          "usage": {
+            "prompt_tokens": 99,
+            "total_tokens": 178,
+            "completion_tokens": 79,
+            "prompt_tokens_details": null
+          },
+          "elapsed_s": 37.82754925501649,
+          "otps": 2.0884250118192216
+        }
+      ]
+    }
+  ]
+}

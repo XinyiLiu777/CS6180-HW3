@@ -1,0 +1,50 @@
+[
+  {
+    "run": "p1",
+    "n": 1,
+    "problems": 164,
+    "pass@1": 0.4817073170731707,
+    "pass1_se": 0.039017302115054414,
+    "mean_distinct": 1,
+    "truncated": 8
+  },
+  {
+    "run": "t0.0",
+    "n": 1,
+    "problems": 50,
+    "pass@1": 0.68,
+    "pass1_se": 0.06596969000988256,
+    "mean_distinct": 1,
+    "truncated": 0
+  },
+  {
+    "run": "t0.2",
+    "n": 5,
+    "problems": 50,
+    "pass@1": 0.68,
+    "pass@5": 0.78,
+    "pass1_se": 0.06596969000988256,
+    "mean_distinct": 3,
+    "truncated": 0
+  },
+  {
+    "run": "t0.5",
+    "n": 5,
+    "problems": 50,
+    "pass@1": 0.6359999999999999,
+    "pass@5": 0.82,
+    "pass1_se": 0.06804469119630127,
+    "mean_distinct": 4.14,
+    "truncated": 0
+  },
+  {
+    "run": "t0.8",
+    "n": 5,
+    "problems": 50,
+    "pass@1": 0.628,
+    "pass@5": 0.82,
+    "pass1_se": 0.06835437074540296,
+    "mean_distinct": 4.64,
+    "truncated": 0
+  }
+]

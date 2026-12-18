@@ -115,7 +115,7 @@ def score(args, problems):
     from human_eval.evaluation import evaluate_functional_correctness
     import human_eval.execution as execution
     import inspect
-    source = inspect.getsource(execution.check_correctness)
+    source = inspect.getsource(execution)
     if not re.search(r"^\s*exec\(check_program, exec_globals\)", source, re.M):
         raise RuntimeError("HumanEval execution is disabled. Read execution.py and enable its exec line.")
     summary = []
